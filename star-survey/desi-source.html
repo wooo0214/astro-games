@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b102b">
+  <title>DESI 光谱来源与致谢 · 巡星计划</title>
+  <link rel="icon" href="../lobby/pad.svg">
+  <style>
+    :root{color-scheme:dark;background:#0b102b;color:#d9e3ff;font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    body{width:min(90%,880px);margin:2em auto 5em;overflow-wrap:anywhere}
+    nav{display:flex;align-items:center;gap:14px;color:#edcf98;font-weight:bold}
+    h1,h2{line-height:1.45;color:#fff4d2}h1{font-size:clamp(23px,5vw,36px)}h2{font-size:22px;margin-top:1.7em}
+    a,code{color:#7ee1f5;text-underline-offset:.2em}a:focus-visible{outline:2px solid #fff}
+    ul{padding-left:1.3em}li{margin:1em 0}
+    .table{overflow-x:auto}table{border-collapse:collapse;min-width:715px;font-variant-numeric:tabular-nums}
+    th,td{border:1px solid #405582;padding:.5em .7em;text-align:right}th{background:#1b2b50;color:#fff}td:first-child,th:first-child{text-align:left}
+  </style>
+</head>
+<body>
+  <nav><a href="../index.html">游戏大厅</a> / 巡星计划</nav>
+  <main>
+<h1 id="一条星系光谱里的两组氧双线">一条星系光谱里的两组氧双线</h1>
+<p><a href="https://www.legacysurvey.org/viewer/desi-spectrum/dr1/targetid39627848784285507">DESI DR1 实测光谱</a>的目标编号是 <code>39627848784285507</code>。这是 <a href="https://data.desi.lbl.gov/doc/access/#interactive-sky-viewer">DESI 数据访问指南</a>列出的第二个示例。2026 年 12 月 19 日提取时，浏览器中的分类为 <code>GALAXY</code>，4 次曝光合计约 3354 秒，目录红移为 0.851777945，拟合误差约 0.000035，<code>ZWARN = 0</code>。目录红移来自光谱拟合。玩家可用两条亮线估计它，再用另一个波段检验预测。</p>
+<h2 id="怎么读峰位">怎么读峰位</h2>
+<p>将静止波长乘以 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">1+z</annotation></semantics></math>，得到观测波长。下表均用真空波长，单位为 Å。观测谱按 <a href="https://datalab.noirlab.edu/data/desi">DESI 的太阳系质心约定</a>给出。表中峰位取预测位置附近 ±2.4 Å 内流量最大的采样点，未做线型拟合。</p>
+<div class="table" tabindex="0" role="region" aria-label="光谱峰位表"><table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>谱线</th>
+<th style="text-align: right;">静止波长</th>
+<th style="text-align: right;">用目录红移预测</th>
+<th style="text-align: right;">局部峰位</th>
+<th style="text-align: right;">峰值流量密度</th>
+<th style="text-align: right;">该点噪声</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[O II]</td>
+<td style="text-align: right;">3727.092</td>
+<td style="text-align: right;">6901.75</td>
+<td style="text-align: right;">6901.6</td>
+<td style="text-align: right;">1.425</td>
+<td style="text-align: right;">0.301</td>
+</tr>
+<tr>
+<td>[O II]</td>
+<td style="text-align: right;">3729.875</td>
+<td style="text-align: right;">6906.90</td>
+<td style="text-align: right;">6907.2</td>
+<td style="text-align: right;">1.678</td>
+<td style="text-align: right;">0.251</td>
+</tr>
+<tr>
+<td>[O III]</td>
+<td style="text-align: right;">4960.295</td>
+<td style="text-align: right;">9185.36</td>
+<td style="text-align: right;">9186.4</td>
+<td style="text-align: right;">0.598</td>
+<td style="text-align: right;">0.140</td>
+</tr>
+<tr>
+<td>[O III]</td>
+<td style="text-align: right;">5008.240</td>
+<td style="text-align: right;">9274.15</td>
+<td style="text-align: right;">9274.4</td>
+<td style="text-align: right;">1.149</td>
+<td style="text-align: right;">0.136</td>
+</tr>
+</tbody>
+</table></div>
+<p>[O II] 的两条线来自失去一个电子的氧离子，恰好对应主窗口内最高的两个采样点。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.8518</mn></mrow><annotation encoding="application/x-tex">z=0.8518</annotation></semantics></math>，两条预测线与峰位相差都小于 0.4 Å，即半个采样间隔。[O III] 来自失去两个电子的氧离子，其中较短波长的线较弱。峰位会受噪声、谱线轮廓和采样影响。两个波段属于同一次合并观测，仅供交叉检查，不能视作两次独立的红移测量。</p>
+<h2 id="数据选取与精度">数据选取与精度</h2>
+<ul>
+<li><a href="desi.js">desi.js</a> 的 <code>window.DESI</code> 保存红臂 6848–6960 Å 的 141 点，<code>window.DESI.check</code> 保存近红外臂 9160–9296 Å 的 171 点。两段均按原始 0.8 Å 等间隔采样，未跨波段拼接。</li>
+<li>数据取自光谱浏览器内嵌 Bokeh JSON 的 <code>origwave</code>、<code>origflux0</code>、<code>orignoise0</code>，分别写入 <code>wave</code>、<code>flux</code>、<code>noise</code>。流量密度和逐点噪声单位均为 10⁻¹⁷ erg cm⁻² s⁻¹ Å⁻¹。全部采样点均为有限数，噪声为正，保留负流量。没有用零填充缺失值。</li>
+<li>静止波长来自同页 <code>restwave</code>，保留至 0.001 Å。观测波长保留至 0.1 Å，流量密度及噪声保留六位小数。只截取波段和调整数值精度，未平滑、归一化、扣除连续谱或使用拟合模板替代实测谱。</li>
+<li>节选未包含完整 FITS 掩膜、分辨率矩阵或像素间协方差。表中噪声只描述单个采样点，不能作积分线强误差。用于科研时请回到 <a href="https://data.desi.lbl.gov/doc/releases/dr1/">DR1 发布数据</a>核查。</li>
+</ul>
+<h2 id="署名与致谢">署名与致谢</h2>
+<p>DESI Collaboration et al. (2026), <a href="https://doi.org/10.3847/1538-3881/ae4c43">Data Release 1 of the Dark Energy Spectroscopic Instrument</a>, <em>The Astronomical Journal</em>, 171, 285。数据按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用，节选和精度调整如上所述。下列为<a href="https://data.desi.lbl.gov/doc/acknowledgments/#acknowledgments">官方致谢原文</a>的中文译文。</p>
+<p>本作品使用暗能量光谱仪（DESI）获得的数据。劳伦斯伯克利国家实验室管理 DESI 的建设和运行。美国能源部科学办公室高能物理办公室通过合同 DE–AC02–05CH11231 提供支持。同一合同下的美国能源部科学办公室用户设施国家能源研究科学计算中心也提供了支持。</p>
+<p>其他支持来自美国国家科学基金会通过合同 AST-0950945 对美国国家光学红外天文研究实验室的资助，以及英国科学与技术设施理事会、戈登与贝蒂·摩尔基金会、海辛–西蒙斯基金会、法国原子能和替代能源委员会、墨西哥国家人文科学技术委员会、西班牙科学与创新部和 <a href="https://www.desi.lbl.gov/collaborating-institutions/">DESI 各成员机构</a>。</p>
+<p>DESI 合作组深感荣幸，获准在对托霍诺奥奥德姆民族意义重大的 I’oligam Du’ag（基特峰）开展科学研究。本作品中的观点、发现、结论和建议归作者所有，未必代表美国国家科学基金会、美国能源部或上述资助机构的立场。</p>
+<h2 id="desi-acknowledgments">DESI Acknowledgments</h2>
+<p><a href="https://data.desi.lbl.gov/doc/acknowledgments/#acknowledgments">DESI Data License and Acknowledgments</a></p>
+<p>This research used data obtained with the Dark Energy Spectroscopic Instrument (DESI). DESI construction and operations is managed by the Lawrence Berkeley National Laboratory. This material is based upon work supported by the U.S. Department of Energy, Office of Science, Office of High-Energy Physics, under Contract No. DE–AC02–05CH11231, and by the National Energy Research Scientific Computing Center, a DOE Office of Science User Facility under the same contract. Additional support for DESI was provided by the U.S. National Science Foundation (NSF), Division of Astronomical Sciences under Contract No. AST-0950945 to the NSF’s National Optical-Infrared Astronomy Research Laboratory; the Science and Technology Facilities Council of the United Kingdom; the Gordon and Betty Moore Foundation; the Heising-Simons Foundation; the French Alternative Energies and Atomic Energy Commission (CEA); the National Council of Humanities, Science and Technology of Mexico (CONAHCYT); the Ministry of Science and Innovation of Spain (MICINN), and by the DESI Member Institutions: www.desi.lbl.gov/collaborating-institutions. The DESI collaboration is honored to be permitted to conduct scientific research on I’oligam Du’ag (Kitt Peak), a mountain with particular significance to the Tohono O’odham Nation. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the U.S. National Science Foundation, the U.S. Department of Energy, or any of the listed funding agencies.</p>
+  </main>
+</body>
+</html>

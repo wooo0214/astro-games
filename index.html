@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d28">
+  <meta name="description" content="Astro Games 天文小游戏大厅。和领航员小巡一起组装空间望远镜，在真实的星系影像里寻找引力透镜。">
+  <title>Astro Games · 游戏大厅</title>
+  <link rel="icon" href="lobby/pad.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lobby/hall.css">
+  <script defer src="lobby/landscape.js"></script>
+  <script defer src="lobby/hall.js"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <canvas id="night"></canvas>
+    <i class="glint"></i><i class="glint"></i><i class="glint"></i><i class="glint"></i>
+    <i class="meteor"></i>
+  </div>
+  <header>
+    <div class="brand"><img src="lobby/pad.svg" alt="" width="43" height="32">游戏大厅</div>
+    <div class="tools">
+      <button id="music" type="button" aria-label="大厅音乐" title="开启大厅音乐" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 9h5V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H1z"/>
+          <path class="mute" d="M15 8h2v2h2v2h-2v-2h-2zM21 8h2v2h-2v2h-2v-2h2zM17 12h4v2h-4zM15 14h2v2h-2zM21 14h2v2h-2z"/>
+          <path class="audible" d="M15 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zm4-4h2v3h2v10h-2v3h-2v-4h2V8h-2z"/>
+        </svg>
+      </button>
+      <button id="help" type="button" aria-label="游戏说明" title="游戏说明" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v2h3v7h-3v2h-3v3h-4v-5h3V9h3V6H8v3H4V4h3zm3 16h4v4h-4z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <h1>
+      <svg class="spark" viewBox="0 0 16 19" aria-hidden="true"><path d="M7 0h2v5h2v2h2v1h3v2h-3v1h-2v2H9v6H7v-6H5v-2H3v-1H0V8h3V7h2V5h2z"/></svg>
+      <img src="lobby/title.png" width="97" height="15" alt="Astro Games">
+      <svg class="spark" viewBox="0 0 16 19" aria-hidden="true"><path d="M7 0h2v5h2v2h2v1h3v2h-3v1h-2v2H9v6H7v-6H5v-2H3v-1H0V8h3V7h2V5h2z"/></svg>
+    </h1>
+    <h2 lang="en"><span></span>SELECT GAME<span></span></h2>
+    <section class="library" aria-label="选择游戏">
+      <!-- 新游戏可复制整张 .game 卡片，更新链接、封面、文案和唯一的描述 ID。 -->
+      <a class="game" href="star-survey/index.html" aria-label="开始游戏，巡星计划" aria-describedby="quest">
+        <div class="cartridge">
+          <div class="cover">
+            <img src="star-survey/cover.png" width="320" height="232" alt="巡星一号空间望远镜飞过地球上空">
+          </div>
+          <div class="details">
+            <h3>巡星计划</h3>
+            <div class="english" lang="en">ORBITAL QUEST</div>
+            <p id="quest">组装并发射空间望远镜，<br>在真实星系影像中寻找引力透镜。</p>
+            <span class="play">
+              <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
+              开始游戏
+            </span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+  <dialog aria-labelledby="how">
+    <form method="dialog">
+      <h2 id="how">游戏说明</h2>
+      <p>点击游戏封面或「开始游戏」进入。也可以用 <kbd>Tab</kbd> 选择游戏，再按 <kbd>Enter</kbd> 开始。</p>
+      <p>在《巡星计划》中，点击领航员小巡切换提示。右上角的手册里还有一道光谱挑战。</p>
+      <p>点击左上角的房子返回大厅。离开游戏后，本次任务进度不会保留。</p>
+      <button class="play" autofocus>知道了</button>
+    </form>
+  </dialog>
+</body>
+</html>
