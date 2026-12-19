@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d28">
-  <meta name="description" content="Astro Games 天文小游戏大厅。和领航员小巡一起组装空间望远镜，在真实的星系影像里寻找引力透镜。">
+  <meta name="description" content="Astro Games 天文小游戏大厅。在《巡星计划》中寻找引力透镜，在《星脉寻踪》中重温脉冲星的发现，在《静默山谷》中排查射电干扰，在《星阵合鸣》中体验射电干涉成像。">
   <title>Astro Games · 游戏大厅</title>
   <link rel="icon" href="lobby/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="lobby/hall.css">
@@ -57,6 +57,54 @@
           </div>
         </div>
       </a>
+      <a class="game" href="first-pulse/index.html" aria-label="开始游戏，星脉寻踪" aria-describedby="pulse">
+        <div class="cartridge">
+          <div class="cover">
+            <img src="first-pulse/cover.png" width="320" height="232" alt="星空中的脉冲星发出两束光，地面架着成排的射电天线">
+          </div>
+          <div class="details">
+            <h3>星脉寻踪</h3>
+            <div class="english" lang="en">FIRST PULSE</div>
+            <p id="pulse">翻开剑桥的射电记录，<br>从杂波中找出第一颗脉冲星。</p>
+            <span class="play">
+              <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
+              开始游戏
+            </span>
+          </div>
+        </div>
+      </a>
+      <a class="game" href="quiet-valley/index.html" aria-label="开始游戏，静默山谷" aria-describedby="valley">
+        <div class="cartridge">
+          <div class="cover">
+            <img src="quiet-valley/cover.png" width="320" height="232" alt="山谷里的射电望远镜，左侧有发出电波的通信塔，上空有卫星">
+          </div>
+          <div class="details">
+            <h3>静默山谷</h3>
+            <div class="english" lang="en">QUIET VALLEY</div>
+            <p id="valley">开关山谷里的无线设备，<br>在 FAST 频段找出干扰氢线的信号。</p>
+            <span class="play">
+              <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
+              开始游戏
+            </span>
+          </div>
+        </div>
+      </a>
+      <a class="game" href="star-array/index.html" aria-label="开始游戏，星阵合鸣" aria-describedby="array-game">
+        <div class="cartridge">
+          <div class="cover">
+            <img src="star-array/cover.png" width="320" height="232" alt="夕阳映照高原上的射电天线群，银河横跨夜空">
+          </div>
+          <div class="details">
+            <h3>星阵合鸣</h3>
+            <div class="english" lang="en">STAR ARRAY</div>
+            <p id="array-game">申请机时，调度射电阵列，<br>让多面天线的信号合成一张星图。</p>
+            <span class="play">
+              <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
+              开始游戏
+            </span>
+          </div>
+        </div>
+      </a>
     </section>
   </main>
   <dialog aria-labelledby="how">
@@ -64,6 +112,9 @@
       <h2 id="how">游戏说明</h2>
       <p>点击游戏封面或「开始游戏」进入。也可以用 <kbd>Tab</kbd> 选择游戏，再按 <kbd>Enter</kbd> 开始。</p>
       <p>在《巡星计划》中，点击领航员小巡切换提示。右上角的手册里还有一道光谱挑战。</p>
+      <p>在《星脉寻踪》中，点纸带找毛刺，再拖动滑块测周期、对齐双频记录。点值班猫可以获得提示。</p>
+      <p>在《静默山谷》中，点地图或设备开关模拟干扰。进入「真实频段」，把观测目标从银河系换到星系 C，看 GPS 信号如何影响 21 厘米线。</p>
+      <p>在《星阵合鸣》中，选课题、申请机时、对齐电压波形，再从条纹合成星图。点机器人阿波查看提示。</p>
       <p>点击左上角的房子返回大厅。离开游戏后，本次任务进度不会保留。</p>
       <button class="play" autofocus>知道了</button>
     </form>

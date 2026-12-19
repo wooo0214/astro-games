@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b112e">
+  <title>星脉寻踪 · First Pulse</title>
+  <link rel="icon" href="cover.png">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="flight.css">
+  <script defer src="observations.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M10 2h4v2h2v2h2v2h2v2h2v3h-3v9h-5v-6h-4v6H5v-9H2v-3h2V8h2V6h2V4h2z"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M1 9h5V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H1zM15 8h2v2h2v4h-2v2h-2v-2h1v-4h-1zm3-4h2v2h2v2h1v8h-1v2h-2v2h-2v-2h1v-2h2V8h-2V6h-1z"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M1 9h5V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H1zM15 8h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zm0-6h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2zm-2 2h2v2h-2z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M1 4h8v1h2v1h2V5h2V4h8v15h-8v1h-2v1h-2v-1H9v-1H1zm2 2v11h6v1h2V8H9V6zm18 0h-6v2h-2v10h2v-1h6z" fill-rule="evenodd"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 2h7v2h3v2h2v3h2v7h-2v3h-3v2h-3v1H9v-2H6v-2H4v-3h3v2h3v2h5v-1h2v-2h2V9h-2V7h-2V5h-5v2H8v2h3v3H2V3h3v3h2V4h2z"/></symbol>
+    <symbol id="play" viewBox="0 0 16 16"><path d="M2 0h3v2h3v2h3v2h3v4h-3v2H8v2H5v2H2z"/></symbol>
+    <symbol id="wave" viewBox="0 0 32 20"><path d="M0 9h6V6h3v6h2V1h3v15h2V7h3v5h2V4h3v5h8v3H22v3h-5v4h-6v-4H7v-3H0z"/></symbol>
+  </defs></svg>
+  <header>
+    <div class="top wrap">
+      <div class="brand">
+        <a id="home" class="icon" href="../index.html" title="返回游戏大厅" aria-label="返回游戏大厅"><svg><use href="#house"/></svg></a>
+        <div>星脉寻踪<small lang="en">FIRST PULSE</small></div>
+      </div>
+      <ol aria-label="观测进度">
+        <li aria-current="step"><b>1</b>寻找毛刺</li>
+        <li><b>2</b>测量周期</li>
+        <li><b>3</b>双频验证</li>
+      </ol>
+      <nav aria-label="游戏工具">
+        <button id="sound" class="icon" title="开启音效" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
+        <button id="guide" class="icon" title="观测手册与史料" aria-label="观测手册与史料"><svg><use href="#book"/></svg></button>
+        <button id="reset" class="icon" title="重新开始" aria-label="重新开始"><svg><use href="#undo"/></svg></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="view">
+      <div class="wrap story">
+        <div>
+          <div id="when"></div>
+          <h1 id="title"></h1>
+          <p id="story"></p>
+        </div>
+        <div id="flight" role="group" aria-label="星际色散动画" hidden></div>
+      </div>
+    </section>
+    <section class="machine wrap" aria-label="纸带记录仪">
+      <div class="face">
+        <div class="nameplate">
+          <div class="band"><svg><use href="#wave"/></svg><strong id="band"></strong><span id="mode"></span></div>
+          <button id="origin" type="button" aria-haspopup="dialog" title="查看本关读数"></button>
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i><em></em></div>
+        </div>
+        <div id="sheet">
+          <canvas id="chart" role="img"></canvas>
+          <div id="scanner" hidden></div>
+        </div>
+        <div class="tutor" aria-live="polite">
+          <button type="button" id="clue" aria-label="点击值班猫查看提示" title="值班猫 · 查看提示">
+            <canvas width="32" height="28" aria-hidden="true" id="cat"></canvas>
+          </button>
+          <div class="speech"><strong id="cue"></strong><span id="hint"></span></div>
+          <button class="listen" id="listen" hidden><svg><use href="#volume"/></svg><span>试听脉冲</span></button>
+        </div>
+        <div class="deck">
+          <div class="meter">
+            <label id="variable" for="slider"></label>
+            <output id="reading" for="slider"></output>
+          </div>
+          <div class="adjust">
+            <button type="button" id="less" class="dial" aria-label="减小"><svg><use href="#play"/></svg></button>
+            <input id="slider" type="range" min="0" max="120" value="80" step="1">
+            <button type="button" id="more" class="dial" aria-label="增大"><svg><use href="#play"/></svg></button>
+          </div>
+          <button class="gold" type="button" id="check"><span></span><svg><use href="#play"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="finish wrap" hidden>
+      <img src="cover.png" width="320" height="232" alt="自转中子星的辐射束扫过星空，地面天线阵列接收信号的像素示意图">
+      <div>
+        <span class="stamp">发现记录 · CP 1919</span>
+        <h2>第一颗脉冲星</h2>
+        <p id="summary"></p>
+        <p>1968 年 2 月，休伊什、贝尔等人发表了发现论文。后来人们才明白，快速自转的中子星就像灯塔，射电波束一次次扫过地球。</p>
+        <div class="actions"><button id="again" class="gold">再观测一次</button><a id="back" class="dial" href="../index.html">返回大厅</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span id="tip">点击值班猫获取提示</span><a href="sources.html" target="_blank" rel="noopener">史料与致谢 ↗</a></footer>
+  <dialog aria-labelledby="dialogTitle">
+    <div class="dialogBar"><h2 id="dialogTitle"></h2><button class="icon" id="dismiss" aria-label="关闭" autofocus>×</button></div>
+    <div id="body"></div>
+    <form method="dialog" class="actions"><button class="dial" value="cancel">继续观测</button><button class="gold" id="accept" value="ok"></button></form>
+  </dialog>
+  <noscript>请启用 JavaScript 后开始观测。</noscript>
+</body>
+</html>

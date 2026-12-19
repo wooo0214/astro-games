@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>史料与致谢 · 星脉寻踪</title>
+  <link rel="stylesheet" href="flight.css">
+  <script defer src="flight.js"></script>
+  <style>
+    :root { color-scheme: dark; background: #0c1930; color: #f3ead4; }
+    body {
+      max-width: 39rem;
+      margin: auto;
+      padding: clamp(1rem, 5vw, 3rem) clamp(1.15rem, 5vw, 2rem) 3rem;
+      font: 1rem/1.85 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: #7de8e1; text-underline-offset: .24em; }
+    a:hover { color: white; }
+    a:focus-visible { outline: 3px solid #ffd17a; outline-offset: 4px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+    header a { display: inline-block; line-height: 2.8; }
+    small, footer { font-size: .92rem; color: #c1ccda; }
+    h1, h2, li::marker { color: #ffd17a; font-weight: 700; }
+    h1 { font-size: clamp(1.65rem, 6vw, 2rem); margin: .75em 0 .25em; }
+    h2 { font-size: 1.18rem; margin: 1.35em 0 .25em; }
+    p, ol { margin: .5em 0; }
+    ol { list-style-type: decimal-leading-zero; padding-left: 2.2em; }
+    li { padding-left: .35em; margin: .85em 0; }
+    header, footer { border-color: #3c5269; border-style: solid; }
+    header { border-width: 0 0 1px; padding-bottom: .7rem; }
+    footer { border-width: 1px 0 0; padding-top: .65rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← 返回《星脉寻踪》</a>
+    <small>若本页在新窗口打开，关闭本页即可回到原进度。</small>
+  </header>
+  <main>
+    <h1>史料与致谢</h1>
+    <p>1967 年，24 岁的剑桥大学博士生乔丝琳·贝尔（后名乔丝琳·贝尔·伯奈尔）在检查射电望远镜的纸带时，注意到一小段反复出现的杂乱笔迹。她和同事追踪的这个射电源 CP 1919，成为人类发现的第一颗脉冲星。<a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars">读剑桥大学对 Jocelyn Bell Burnell 的访谈</a></p>
+
+    <h2>三关的纸带从哪里来</h2>
+    <p>前两关取自 <a href="https://www.nobelprize.org/uploads/2018/06/hewish-lecture.pdf#page=3">Antony Hewish 的诺贝尔奖演讲</a>（1974 年，第 176 页）。第三关取自 Hewish、Bell 等人的<a href="https://doi.org/10.1038/217709a0">发现论文</a>（<i>Nature</i> 217, 709–713, 1968）。</p>
+    <ol>
+      <li><strong>8 月 6 日 · 慢速纸带</strong><br>
+        演讲图 1 中，恒星时 19 时 10 分至 19 时 30 分的记录分成 60 段。每 20 秒统计一次墨迹量，剔除每段最黑的一列，减小网格线的影响。上行曲线按墨迹疏密合成，下行是加入干扰的模拟复查记录。</li>
+      <li><strong>11 月 28 日 · 快速纸带</strong><br>
+        依据演讲图 2 中相隔 20 秒的时标，估读 14 个向下脉冲峰的位置和笔尖偏转量。约第 15 秒处信号太弱，保留空缺。等距尺的容差只用于游戏判定，不能用来估计测量误差。</li>
+      <li><strong>12 月 15 日 · 双频记录</strong><br>
+        从<a href="https://astronomyforchange.org/wp-content/uploads/2021/08/pulsar-hewish-bell-nature-1968.pdf#page=2">论文图 1d</a> 末段分别读出两条曲线中 5 对峰的位置和偏转量，统一重设时间零点。80.5 MHz 的脉冲比 81.5 MHz 的平均晚到约 0.2 秒。</li>
+    </ol>
+
+    <h2 id="dispersion">同一个脉冲，为什么低频晚到？</h2>
+    <div id="flight" role="group" aria-label="星际色散动画"></div>
+    <p>拖动「自由电子密度」，看金色高频波包和青色低频波包相隔多远。再切到真空，看看它们何时到达地球。切回等离子体会恢复刚才的密度。第三关的纸带始终保留历史观测读数。</p>
+    <p>这里假设电波穿过一段长 400 秒差距（pc）的均匀等离子体。路径和频率固定时，<strong>自由电子密度加倍，到达时差也加倍</strong>。把每立方厘米的平均自由电子数从 0.020 调到 0.040，低频就会从晚到约 125 毫秒变为晚到约 250 毫秒。</p>
+    <p>「模拟时差」按冷等离子体的色散公式计算，金色和青色短线分别标出高频和低频的相对到达时刻。路径长度和密度是演示设定。两种频率同时出发，沿同一条视线传播。动画分两行展示，压缩了旅程，放大了速度差和到达时差。</p>
+    <p>假如从脉冲星到地球一路都是真空，同时发出的两种频率的电波就会同时到达。沿途的星际气体中有自由电子，电波的电场会带动它们来回振荡，形成的电流又会影响电波的传播。</p>
+    <p>频率越低，电场换向越慢。在同样强的电场下，电子沿一个方向加速的时间更长，产生的电流也更强。结果，同一脉冲的低频部分传播得稍慢。脉冲的传播速度（群速度）随频率而变，这就是<strong>色散</strong>。</p>
+    <p>在这段星际旅程中，信号相对真空多花的时间近似与频率的平方成反比。频率加倍，这部分延迟就只剩约四分之一。第三关里，80.5 MHz 的峰因此落在 81.5 MHz 的峰右边。你把低频纸带向左移，就是在补偿这段时间差。</p>
+    <p>这五对峰的先后顺序符合星际色散的预期。只看两个频率，还不能独立验证这个平方反比关系。详见《Essential Radio Astronomy》<a href="https://www.cv.nrao.edu/~sransom/web/Ch6.html">第 6.2 节的脉冲延迟</a>和<a href="https://www.cv.nrao.edu/~sransom/web/A4.html">附录 D.1 的电子振荡与群速度</a>。</p>
+
+    <h2>纸带能告诉我们什么</h2>
+    <p>11 月的短记录只能粗估周期。论文报告的观测周期 1.33733 ± 0.00001 秒，来自以 1967 年 12 月 18 日 14:18 UT 为中心的 6 小时跟踪观测。</p>
+    <p>发现论文曾讨论白矮星或中子星振荡的可能。天文学家后来才明白，脉冲星是自转的中子星。它的射电波束随自转扫过地球，我们便接收到一串脉冲。<a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/">查看 NASA 的脉冲星介绍</a></p>
+  </main>
+  <footer>
+    <p>感谢剑桥大学与 Churchill Archives Centre 保存并展示发现史料。访谈中两张纸带图的档号为 HWSH Acc 355。<a href="https://archives.chu.cam.ac.uk/collections/research-guides/misc-109/">档案馆网站</a>经 Hewish 许可展示 8 月的纸带原图。</p>
+    <p>三关均按图上读数重新绘制，精度有限。笔尖偏转量经归一化，仅表示相对强弱，未经流量密度定标。脉冲形状、噪声、背景与声音由程序合成。游戏采用原创像素画和系统字体，未收录原图、照片、录音或其他外部素材，未获上述机构背书。</p>
+  </footer>
+</body>
+</html>

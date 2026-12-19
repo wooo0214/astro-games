@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1127">
+  <title>星阵合鸣 · Star Array</title>
+  <link rel="icon" href="cover.png">
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="baseline.css">
+  <script defer src="synth.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="baseline.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="house" viewBox="0 0 24 24"><path d="M10 2h4v2h2v2h2v2h2v2h2v3h-3v9h-5v-6h-4v6H5v-9H2v-3h2V8h2V6h2V4h2z"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M1 4h8v1h2v1h2V5h2V4h8v15h-8v1h-2v1h-2v-1H9v-1H1zm2 2v11h6v1h2V8H9V6zm18 0h-6v2h-2v10h2v-1h6z" fill-rule="evenodd"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M10 2h8v2h3v3h2v11h-2v3h-3v2H8v-2H5v-3H3v-4h3v3h2v2h9v-2h2V8h-2V6h-7v4H8V8H6V6H4V4h2V2h2V0h2z"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M1 9h5V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H1z"/><path class="off" d="M15 8h2v2h2v2h-2v2h-2v-2h2v-2h-2zM21 8h2v2h-2v2h2v2h-2v-2h-2v-2h2z"/><path class="on" d="M15 8h2v2h1v4h-1v2h-2zM19 5h2v3h2v8h-2v3h-2v-4h2V9h-2z"/></symbol>
+    <symbol id="pin" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M5 0h6v1h2v2h1v6h-2v2h-1v2H9v2H7v-2H5v-2H4V9H2V3h1V1h2zm1 4v4h4V4z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 16 16"><path d="M1 7h9V5H8V3H6V1h4v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H6v-2h2v-2h2V9H1z"/></symbol>
+  </defs></svg>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><a id="home" class="tool" aria-label="返回游戏大厅" title="返回游戏大厅" href="../index.html"><svg><use href="#house"/></svg></a>
+        <div>星阵合鸣<small lang="en">STAR ARRAY</small></div>
+      </div>
+      <ol id="steps" aria-label="观测进度"></ol>
+      <div class="tools">
+        <button id="openLab" aria-haspopup="dialog" aria-controls="baseline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>基线实验</button>
+        <button class="tool" id="sound" aria-label="开启音效" title="开启音效" aria-pressed="false"><svg><use href="#speaker"/></svg></button>
+        <button class="tool" id="booklet" aria-label="观测手册" title="观测手册"><svg><use href="#book"/></svg></button>
+        <button class="tool" id="reset" aria-label="重新开始" title="重新开始"><svg><use href="#undo"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <article id="station" aria-label="射电观测台">
+      <div id="view"></div>
+      <div id="deck"></div>
+      <div class="assist">
+        <button id="buddy" title="点击阿波查看提示" aria-label="阿波，给我提示"><canvas width="36" height="32"></canvas></button>
+        <div class="message" role="status"><b id="cue"></b><span id="hint"></span></div>
+        <button id="go" class="primary"></button>
+      </div>
+    </article>
+    <footer><span>教学模拟 · 离开或刷新将丢失本局进度</span><a id="refs" href="sources.html" target="_blank" rel="noopener">原理与资料来源 ↗</a></footer>
+    <noscript>需要在浏览器中启用 JavaScript 才能观测。</noscript>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+  <dialog id="baseline" aria-labelledby="labTitle">
+    <div class="lab-head">
+      <canvas id="labIcon" width="36" height="30" aria-hidden="true"></canvas>
+      <div><h2 id="labTitle">从电波到星图</h2><small>尘埃摇篮 · 固定双源模型 · 教学模拟</small></div>
+      <button id="labClose" class="flat" autofocus>返回游戏 <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="lab-controls" role="group" aria-label="动画播放与分步查看">
+      <button id="labPlay"></button>
+      <button class="lab-step"><b>01</b> 电波到达</button>
+      <button class="lab-step"><b>02</b> 时延补偿</button>
+      <button class="lab-step"><b>03</b> 相关运算</button>
+      <button class="lab-step"><b>04</b> 合成星图</button>
+    </div>
+    <p id="labGuide" role="status"></p>
+    <div class="lab-grid">
+      <section class="lab-site" aria-label="调整天线间距和观测频率">
+        <div class="lab-land">
+          <canvas id="labSky" width="640" height="289" role="img" aria-label="远方双源的平行波面从左上方依次扫过天线 A 和 B，可拖动 B 改变间距"></canvas>
+          <span class="lab-sky-label">双源 · 0.24″</span>
+          <span id="labPath"></span>
+          <span id="labGrab">拖动 B ↔</span>
+        </div>
+        <div class="lab-knobs">
+          <div class="lab-knob">
+            <div class="lab-spacing"><label for="labLength">天线间距</label><output id="labDistance" for="labLength"></output></div>
+            <input type="range" min="500" max="3600" step="10" value="1800" id="labLength">
+            <div class="lab-presets" role="group" aria-label="天线间距预设">
+              <button class="flat" id="labShort" value="500">短基线</button>
+              <button class="flat" id="labMid" value="1800">1.8 km</button>
+              <button class="flat" id="labLong" value="3600">长基线</button>
+            </div>
+            <div class="lab-spacing"><span>投影长度</span><b id="labProjected"></b></div>
+          </div>
+          <div class="lab-knob">
+            <div class="lab-spacing"><label for="labFrequency">观测频率</label><output id="labGHz" for="labFrequency"></output></div>
+            <input type="range" min="115" max="460" step="1" value="230" id="labFrequency">
+            <div class="lab-presets" role="group" aria-label="观测频率预设（GHz）">
+              <button class="flat" value="115" aria-label="115 GHz">115</button>
+              <button class="flat" value="230" aria-label="230 GHz">230</button>
+              <button class="flat" value="460" aria-label="460 GHz">460</button>
+            </div>
+            <div class="lab-spacing"><span>波长 λ</span><b id="labWavelength"></b></div>
+          </div>
+        </div>
+      </section>
+      <section class="lab-signals" aria-label="电压记录和互相关">
+        <div class="lab-read"><span>B 晚到 <b id="labDelay"></b></span><span>A 暂存 <b id="labWait"></b></span></div>
+        <canvas id="labScope" width="640" height="146" role="img" aria-label="两路复电压的实部和逐点共轭乘积的实部，时间向右"></canvas>
+        <div class="lab-read"><span>⟨B × A*⟩ <b id="labCount"></b></span><b id="labMean"></b></div>
+      </section>
+      <section class="lab-results" aria-label="相同视场内的条纹与合成图">
+        <div class="lab-read"><strong id="labPair">单对条纹</strong><span>间距 λ/B<sub>⊥</sub> ≈ <b id="labScale"></b></span></div>
+        <canvas id="labFringe" width="512" height="60" role="img" aria-label="天线 A、B 的复可见度对应的东西向条纹，竖线标出双源位置"></canvas>
+        <div class="lab-read"><strong id="labMapTitle">合成图预览</strong><span id="labSamples"></span></div>
+        <div class="lab-image">
+          <canvas id="labMap" width="512" height="512" role="img" aria-label="多条基线叠加的脏图和穿过两个源的亮度剖面"></canvas>
+          <div class="lab-separation">0.24″</div>
+          <span class="lab-profile">中心剖面</span>
+        </div>
+        <div class="lab-read"><span>波束宽度 <b id="labBeam"></b></span><strong id="labFinding"></strong></div>
+        <small>北上东左 · 图宽 1.04″ · 亮度各自归一化</small>
+      </section>
+    </div>
+    <div class="lab-foot"><span id="labCycles"></span><a href="sources.html#labNotes" target="_blank" rel="noopener">模拟说明 ↗</a></div>
+  </dialog>
+</body>
+</html>

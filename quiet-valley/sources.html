@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>静默山谷 · 科学依据与致谢</title>
+  <link rel="icon" href="cat.png">
+  <link rel="stylesheet" href="game.css">
+  <style>
+    main{width:min(92%,810px);padding:26px 0 42px}
+    article{margin-top:20px;padding:clamp(16px,4vw,36px);line-height:1.9;color:#dee5ff}
+    h1{font-size:clamp(20px,4vw,30px);letter-spacing:.04em}
+    h2{color:var(--gold);margin:28px 0 12px;font-size:20px}
+    article h2:first-child{margin-top:0}p{margin-top:12px}
+    a:not(.key){color:var(--mint)}b{color:#fff3cb}
+    .row{justify-content:space-between;flex-wrap:wrap}
+    dt{margin-top:12px;color:#ffecbe;font-weight:bold}
+    dd{margin:0}dl{margin:0}
+    .key{font-size:14px}nav{display:flex;flex-wrap:wrap;gap:7px 19px;margin-top:18px}
+  </style>
+</head>
+<body>
+<main>
+  <div class="row"><h1>静默山谷 · 观测笔记</h1><a class="key" href="index.html">打开游戏</a></div>
+  <nav aria-label="笔记目录"><a href="#fast">FAST 真实频段</a><a href="#model">模拟方法</a><a href="#radio">通信</a><a href="#space">卫星</a><a href="#power">电力</a><a href="#flight">航空</a><a href="#local">台站</a><a href="#credits">致谢</a></nav>
+  <article class="panel">
+    <h2 id="fast">FAST 真实频段 · 哪条氢线会被盖住？</h2>
+    <p><a href="index.html#fast">进入真实频段</a>，先只开 GPS L2。银河系示例里，氢线和卫星信号相距约 193 MHz。切换到星系 C，点「放大 H I」，再开关 GPS。两次观测中，卫星的中心频率都在 1227.60 MHz，变的是星系的氢线。</p>
+    <p><b>频率有真实依据，图像和数值为教学模拟。</b>采用 <a href="https://fast.bao.ac.cn/static/uploadfiles/FastPaper/14-The%20FAST%20Galactic%20Plane%20Pulsar%20Snapshot%20survey%20I.%20Project%20design%20and%20pulsar%20discoveries.pdf#page=5">Han 等的 GPPS 仪器说明</a>中 FAST L 波段 19 波束接收机的标称范围 1050–1450 MHz。只演示一个接收通道，省略带通起伏。地图为虚构山谷，开关控制模拟功率，未使用望远镜实测谱或实时监测数据。</p>
+    <p>中性氢（H I）21 厘米线的<a href="https://science.nrao.edu/facilities/vla/docs/manuals/obsguide/rfi-blanking-at-l-band/real-time-rfi-blanking-951-1431mhz">静止频率 ν₀ 约为 1420.405752 MHz</a>。横轴是接收端频率，按 <a href="https://www.cv.nrao.edu/~sransom/web/Ch7.html">ν = ν₀ / (1 + z)</a> 放置线心。银河系示例设相对观测者的视向速度为零，实际谱线可因气体和观测者的运动而偏移。星系 A–E 为假想目标。未作地球运动或本地静止标准（LSR）修正。</p>
+    <dl>
+      <dt>GPS L2 与北斗 B3I</dt>
+      <dd><a href="https://archive.gps.gov/systems/gps/modernization/civilsignals/">GPS L2C</a> 在 1227.60 MHz，<a href="https://en.beidou.gov.cn/SYSTEMS/ICD/201806/P020180608516798097666.pdf#page=8">北斗 B3I</a> 在 1268.52 MHz。星系 C（z = 0.1571）与 B（z = 0.1197）的氢线分别落在约 1227.557 和 1268.559 MHz。图中只画简化的扩频主瓣和第一对旁瓣。<a href="https://arxiv.org/pdf/2002.02130#page=15">FAST 早期观测列出的业务频段</a>和<a href="https://fast.bao.ac.cn/static/uploadfiles/FAST%E6%80%A7%E8%83%BD%E5%8F%82%E6%95%B0/RFI%E7%9B%91%E6%B5%8B%E6%8A%A5%E5%91%8A/2024/RFI%20Test%20on%20the%20FAST%20Site-202402.pdf#page=3">台址监测报告</a>可供对照。</dd>
+      <dt>航空应答与脉冲雷达</dt>
+      <dd><a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/fast-ultradeep-survey-fuds-observational-strategy-calibration-and-data-reduction/BB11185C6AD1DDF4F8B5576671BACF0E">FAST 超深巡天 FUDS 的干扰记录</a>列有 1090 MHz 航空信号和偶发的 1105、1131 MHz 强脉冲。1090 MHz 的<a href="https://science.nrao.edu/facilities/vla/observing/RFI/L-Band">空对地应答</a>可与星系 E 的氢线重叠。星系 D 则靠近 1105 MHz。游戏将两处雷达脉冲放在同一开关下，持续时间和重复节奏为示意。</dd>
+      <dt>后端模数转换器（ADC）与历史压缩机</dt>
+      <dd><a href="https://arxiv.org/html/2411.13016v1#S6">HiFAST III 第 6 节、表 3 和图 12</a>给出梳齿间距。M04 波束 XX 偏振的 ADC 干扰约隔 0.47 MHz，随波束和偏振而异。压缩机梳齿约隔 8.1 MHz，2021 年夏季屏蔽后消失。<b>间距不能确定哪一齿正好落在氢线上。</b>游戏为演示重叠，把两组梳齿分别锚在 1420.49 和 1420.08 MHz。位置、宽度、功率和出现时段均为设定，不能据此认定 FAST 今天在这些频率上有干扰。</dd>
+    </dl>
+    <p><b>读图和计分。</b>同一段 80 帧模拟使用 40,000 个等宽频率道，每道 10 kHz。全频段跨度 400 MHz，放大后跨度 4 MHz。一个显示列包含多道时，两张图都保留该列峰值以免漏掉窄峰。平均谱先逐道取时间平均，再取每列峰值。指针显示该列中心及相对功率。背景噪声固定，氢线为单个高斯分量，开启的干扰源按相对功率相加。</p>
+    <p><b>窗内干扰</b>列出在目标线心 ±0.50 MHz 内贡献功率的源，多于一个时显示数量，设备上标「窗内」。<b>H I 积分偏高</b>用窗内全部帧、全部原始模拟道的干扰功率之和除以氢线分量之和。100% 表示二者相等。窗口和强度只为比较游戏情形，未模拟互调、杂散、饱和或校准偏差。即使显示 0%，实际强信号也可能通过这些途径影响观测。</p>
+    <p><a href="https://arxiv.org/pdf/2211.11299#page=5">Hong 等的 GPPS 银河系 H I 观测</a>讨论了窄带和宽带干扰。<a href="https://www.raa-journal.org/issues/all/2022/v22n2/202203/P020220324560139475853.pdf#page=8">Zhang 等的统计表注</a>特别指出，1420.5 MHz 附近的显著发射来自银河系中性氢。仅凭一条亮纹或频率重叠不能判定来源。</p>
+    <h2 id="model">自由实验与排查挑战 · 一条亮纹能告诉我们什么？</h2>
+    <p>先打开「电围栏」，再打开「数字时钟」。两者都有重复结构，但一个在不同的时间点亮许多频道，另一个在几个固定频道一直发亮。按一下「平均」，你还看得出围栏的脉冲间隔吗？</p>
+    <p><b>所有曲线都是教学模拟。</b>一台虚构的单碟望远镜正在记录一条明亮的复合发射线和一条较弱的发射线。每次开关设备都重算同一段观测。这两种玩法的全图有 320 个频率道、80 帧，向右频率升高，向下时间推移。回放每秒前进 5 帧，循环播放。动画速度没有物理时间含义。</p>
+    <p>为了并排比较 30 个例子，我们把各自频段里的特征移到同一套示意坐标上，改动了中心位置、宽度、功率、漂移量和时间尺度。下文频率属于真实设备或文献案例，<b>这两种玩法中的频道不能换算成 MHz</b>。中性氢 21 厘米线的静止频率约为 <a href="https://www.itu.int/dms_pubrec/itu-r/rec/ra/R-REC-RA.314-11-202312-I%21%21PDF-E.pdf#page=10">1420.406 MHz</a>。常见的 2.4 GHz Wi-Fi 主信号并不在这条线上。实际影响取决于频率重叠、杂散辐射、耦合路径和接收机响应。</p>
+    <p>背景由常量、三个高斯分量和可重复的噪声构成。每个源有独立的时频模板。接收谱等于背景加上模板之和乘「干扰强度」。「平均」逐道取 80 帧的算术平均。互调例子单独预设了额外峰。没有模拟传播损耗、相干叠加、接收机饱和或校准误差。图线随纵轴缩放，瀑布图用固定线性色标，范围为 0 至 2 相对功率单位，超出上限显示最暖色，计算仍保留原值。</p>
+    <p><b>受扰占比</b>是附加功率大于 0.1 的时频格数占全部 25,600 格的比例。<b>弱峰积分偏高</b>是在第 198–218 道内，所有帧的额外功率之和相对于弱峰本身功率之和的百分比。分母只用预设弱峰，已排除底噪和其他分量。这个数可以超过 100%。两者都借助模拟真值，仅供游戏比较。</p>
+    <p>真实数据里，形态本身通常不足以定位设备。还要查看望远镜指向、波束间差别、同时段设备日志和独立监测结果。<a href="https://arxiv.org/pdf/2002.02130#page=6">FAST 的窄带和漂移实例</a>中也有来源待查的信号。挑战中只在游戏设定的候选设备里做开关对照。</p>
+
+    <h2 id="radio">01　通信</h2>
+    <dl>
+      <dt>手机基站、手机上传</dt>
+      <dd><a href="https://science.nrao.edu/facilities/vla/observing/RFI/L-Band">NRAO 的 VLA L 波段记录</a>列有连续的基站信号和间歇的手机上行。例如在当地，1850–1875 MHz 有间歇上行。游戏放大了连续与间歇的差别，各地制式和频率分配不同。</dd>
+      <dt>调频广播、数字电视</dt>
+      <dd><a href="https://arxiv.org/abs/1705.00155">Murchison 台址的远距离干扰监测</a>研究了广播和电视信号经大气波导、飞机或流星余迹反射抵达台址的情况。游戏用相对较窄的频道和宽平顶来对比两者。</dd>
+      <dt>Wi-Fi、蓝牙耳机</dt>
+      <dd><a href="https://greenbankobservatory.org/spectrum/rfi-mitigation/">Green Bank 的台址设备管理</a>涉及这两种无线设备。这里用断续数据包演示 Wi-Fi，用不断换频道的短线演示<a href="https://www.bluetooth.com/blog/how-bluetooth-technology-uses-adaptive-frequency-hopping-to-overcome-packet-interference/">蓝牙跳频</a>。跳频序列仅用于展示。</dd>
+    </dl>
+    <h2 id="space">02　卫星</h2>
+    <dl>
+      <dt>卫星信标、导航卫星、通信卫星、气象卫星</dt>
+      <dd>相对运动会使接收频率出现<a href="https://arxiv.org/abs/2208.02511">多普勒漂移</a>。信标的弯曲轨迹是一个假想过境。导航、通信和气象卫星分别用主瓣与旁瓣、成组载波及两段通带演示。<a href="https://science.nrao.edu/facilities/vla/docs/manuals/obsguide/modes/rfi">VLA 观测手册表 5.1</a>列出 GPS L1、铱星和气象卫星等实例。例如 GOES 的两段信号在 1683–1687 和 1689–1693 MHz。</dd>
+      <dt>星载电子、卫星反射</dt>
+      <dd><a href="https://arxiv.org/abs/2307.02316">Di Vruno 等对 68 颗低轨卫星的 LOFAR 观测</a>覆盖 110–188 MHz，发现宽带及窄带特征。其中 143.05 MHz 的信号可归于地面雷达反射，另一些辐射很可能来自卫星本身。游戏将两种路径分开。</dd>
+    </dl>
+
+    <h2 id="power">03　电力与交通</h2>
+    <dl>
+      <dt>输电线、电动机、汽车点火</dt>
+      <dd><a href="https://www.aoc.nrao.edu/events/synthesis/2024/Sekhar-RFI2024.pdf#page=3">NRAO 干扰识别讲义</a>将电力线、电机和火花塞列为宽带干扰的例子。这里分别演示不规则放电、起伏的宽带噪声和渐密的点火脉冲。</dd>
+      <dt>电围栏、LED 灯、光伏逆变器</dt>
+      <dd><a href="https://www.acma.gov.au/quick-links-devices-interference-infrastructure">澳大利亚通信与媒体管理局的设备清单</a>列出这些潜在干扰源。<a href="https://www.gb.nrao.edu/IPG/Interference/">Green Bank</a>也专门介绍了电围栏和电力线。周期横纹、密梳和游动梳齿是游戏设计，设备型号、屏蔽和环境会改变实际表现。</dd>
+    </dl>
+
+    <h2 id="flight">04　航空与雷达</h2>
+    <dl>
+      <dt>飞机应答机、脉冲雷达、测距台</dt>
+      <dd><a href="https://science.nrao.edu/facilities/vla/observing/RFI/L-Band">VLA 的频段表</a>记录了 1090 MHz 空对地应答和多种雷达。航空测距设备使用成对的脉冲，可对照 <a href="https://arxiv.org/pdf/astro-ph/0502108#page=7">Green Bank 的实测脉冲间隔</a>。游戏将短脉冲拉长，并简化了重复节奏。</dd>
+      <dt>探空气球、飞机反射、飞行遥测</dt>
+      <dd>同一份 VLA 频段表还列有气象探空仪及试验遥测。游戏用缓慢漂移和间歇色块示意。飞机反射案例沿用上述 Murchison 研究，飞机本身不必发射那段电视信号。</dd>
+    </dl>
+    <h2 id="local">05　台站设备与接收链路</h2>
+    <dl>
+      <dt>压缩机、数字后端</dt>
+      <dd><a href="https://arxiv.org/html/2411.13016v1#S6">HiFAST III 第 6 节和图 12</a>讨论了两类梳状干扰。FAST 馈源舱压缩机的峰间距约 8.1 MHz，部分强峰约隔 16.2 MHz，2021 年夏季屏蔽后消失。后端模数转换器的细齿间隔与波束、极化有关，M04 的 XX 约为 0.47 MHz。游戏仅保留一组交替强弱的齿列，山谷里的建筑表示台站设备区。</dd>
+      <dd><a href="https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/fast-ultradeep-survey-fuds-observational-strategy-calibration-and-data-reduction/BB11185C6AD1DDF4F8B5576671BACF0E">FUDS 图 6–8、16</a>还展示了一项代价。扣除多波束中值能削弱共同干扰，也可能同时削弱扩展的银河系 H I 发射。</dd>
+      <dt>数字时钟、对讲机、接收机互调</dt>
+      <dd><a href="https://science.nrao.edu/facilities/vla/docs/manuals/obsguide/modes/rfi">VLA 手册</a>记录了内部固定频率杂散以及对讲机的二次谐波。两个强信号也可能在非线性器件中产生<a href="https://library.nrao.edu/public/memos/edtn/EDTN_108.pdf#page=3">互调产物</a>。互调按钮一次加入两个强峰和两侧的三阶产物，其他按钮之间不计算互调。</dd>
+      <dt>微波炉</dt>
+      <dd><a href="https://arxiv.org/abs/1504.02165">Petroff 等在 Parkes 的排查</a>把特定条件下 1.4 GHz 附近的短时扫频事件追溯到微波炉磁控管关断过程。该结论针对这类事件，不能用来解释所有快速射电暴。</dd>
+    </dl>
+    <h2 id="credits">制作与致谢</h2>
+    <p>Astro Games《静默山谷》。山谷、封面、设备图标、值班猫、网页、游戏代码及音效均为本项目制作。音效由浏览器合成，字体由系统提供。文献和台站资料用于核对科学依据，未打包原文、观测文件、图表、商标图样或第三方字体。核心游戏和本页可离线打开，访问外部原文需联网。</p>
+    <p>如果从游戏中新开了此页，关掉本页即可接着玩。下方入口会新开一局。</p>
+    <p><a href="index.html">重新开始观测</a></p>
+  </article>
+</main>
+</body>
+</html>

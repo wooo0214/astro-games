@@ -1,0 +1,124 @@
+/* A small, shared pixel display for the double-frequency observation and notes. */
+#flight {
+  --fast:#ffd576;--slow:#6df9de;
+  box-sizing:border-box;min-width:0;position:relative;
+  border:2px solid #636ea7;background:#0a1031;color:#eef3ff;
+  font:600 14px/1.35 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  text-shadow:0 2px #090e29;container-type:inline-size;
+  box-shadow:0 3px #090e25;
+}
+#flight .skyline {position:relative;height:clamp(128px,16.5svh,178px);isolation:isolate}
+#flightCanvas {width:100%;height:100%;display:block;image-rendering:pixelated}
+#flight .skyline span {
+  position:absolute;white-space:nowrap;transform:translateX(-50%);
+  text-shadow:0 2px #080f2b,0 0 5px #080f2b,0 0 5px #080f2b;
+}
+#flight .place {top:5%;font-weight:650;letter-spacing:.04em}
+#flight .source {left:10%}
+#flight .medium {left:50%;color:#e1cfff}
+#flight .earth {left:90%}
+#flight .radio {left:32%;font-variant-numeric:tabular-nums}
+#flight .first,#flight .second {left:73%;visibility:hidden}
+#flight .upper {color:var(--fast);top:21%}
+#flight .lower {color:var(--slow);bottom:6%}
+#flight:is([data-phase=high],[data-phase=both],[data-phase=still]) .first,
+#flight:is([data-phase=both],[data-phase=still]) .second {visibility:visible}
+#flight .density {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  background:#101737;border-top:1px solid #485482;color:#c5cfed;
+  padding:0 13px;gap:14px;font-size:13px;white-space:nowrap;
+}
+#flight .density b {
+  color:#e1caff;margin-left:4px;font:700 15px/1.2 var(--mono,monospace);
+}
+#flight .delay {position:relative;padding-block:2px 6px}
+#flight #flightDelay {color:var(--slow);display:inline-block;min-width:3ch;text-align:right}
+/* A fixed arrival marker for the high band and a movable one for the low band. */
+#flight .interval {
+  position:absolute;bottom:0;left:2px;right:2px;height:2px;
+  background:linear-gradient(to right,#a296dc var(--density),#3b4368 var(--density));
+}
+#flight .interval::before,#flight .interval::after {
+  content:"";position:absolute;top:-2px;height:6px;width:3px;background:var(--fast);
+}
+#flight .interval::after {left:var(--density);margin-left:-1px;background:var(--slow)}
+#flightDensity {
+  display:block;appearance:none;-webkit-appearance:none;box-sizing:border-box;
+  width:100%;height:40px;padding:0;border:0;margin:0;cursor:pointer;touch-action:pan-y;
+  background:
+    linear-gradient(to right,#c7a2ff var(--fill),#485483 var(--fill)) center / 100% 6px no-repeat,
+    repeating-linear-gradient(to right,#7881a9 0 2px,transparent 2px calc(100% / 11)) center / calc(100% - 18px) 14px no-repeat;
+}
+#flightDensity::-webkit-slider-thumb {
+  appearance:none;-webkit-appearance:none;width:18px;height:24px;
+  background:#c5a1ff;border:2px solid #211942;border-radius:0;
+  box-shadow:inset 0 3px #f4eaff,inset 0 -4px #8861bb,0 2px #090e29;
+}
+#flightDensity::-moz-range-thumb {
+  width:14px;height:20px;background:#c5a1ff;border:2px solid #211942;border-radius:0;
+  box-shadow:inset 0 3px #f4eaff,inset 0 -4px #8861bb,0 2px #090e29;
+}
+#flightDensity:focus-visible {outline:2px solid #fee294;outline-offset:0}
+#flightDensity:disabled {opacity:.45;cursor:default}
+#flight[data-medium=vacuum] .density b {color:#ced9f3}
+#flight[data-medium=vacuum] .interval::before {left:-2px}
+#flight[data-medium=vacuum] .interval::after {margin-left:1px}
+#flight .caption {
+  background:#161e43;border-top:1px solid #485482;
+  display:flex;align-items:center;gap:12px;padding:4px 10px 5px 13px;
+}
+#flight .caption div {flex:1}
+#flightStatus {color:#fff3d3;font-size:15px}
+#flight .caption small {font-size:12px;letter-spacing:.04em;color:#b1bfdf;font-weight:500;display:block;margin-top:1px}
+#flightAction,#flightMedium {
+  font:inherit;white-space:nowrap;display:flex;align-items:center;justify-content:center;
+  gap:7px;min-height:36px;border:2px solid #7f92c6;padding:0 12px 2px;
+  color:#cdf7ff;background:#2c3966;box-shadow:inset 0 -3px #1b254d;
+  cursor:pointer;touch-action:manipulation;
+}
+#flightMedium {min-width:9em;color:#acffeb;border-color:#72bcbd;background:#1a435a}
+#flightMedium::before {
+  content:"";width:14px;height:12px;background:currentColor;
+  clip-path:polygon(0 17%,72% 17%,72% 0,86% 0,86% 17%,100% 17%,100% 33%,86% 33%,86% 50%,72% 50%,72% 33%,0 33%,
+    0 17%,0 67%,14% 67%,14% 50%,28% 50%,28% 67%,100% 67%,100% 83%,28% 83%,28% 100%,14% 100%,14% 83%,0 83%);
+}
+#flight :is(#flightAction,#flightMedium):is(:hover,:focus-visible) {border-color:#fee294;color:#fee294}
+#flight :is(#flightAction,#flightMedium):focus-visible {outline:2px solid #fee294;outline-offset:2px}
+#flight :is(#flightAction,#flightMedium):active {transform:translateY(1px)}
+#flightAction::before {
+  content:"";width:12px;height:12px;background:currentColor;
+  clip-path:polygon(0 0,25% 0,25% 16%,50% 16%,50% 33%,75% 33%,75% 67%,50% 67%,50% 84%,25% 84%,25% 100%,0 100%);
+}
+#flightAction.playing::before {clip-path:polygon(8% 0,40% 0,40% 100%,60% 100%,60% 0,92% 0,92% 100%,8% 100%)}
+#flight[data-phase=both] #flightAction::before {
+  clip-path:polygon(0 0,17% 0,17% 17%,33% 17%,33% 0,83% 0,83% 17%,100% 17%,100% 83%,83% 83%,83% 100%,17% 100%,17% 83%,0 83%,0 66%,26% 66%,26% 80%,75% 80%,75% 21%,43% 21%,43% 33%,55% 33%,55% 50%,0 50%);
+}
+@container (max-width:480px) {
+  #flight .density {grid-template-columns:1fr auto;gap:0 6px;padding:5px 9px 0;font-size:12px}
+  #flight .density b {font-size:14px;margin-left:1px}
+  #flightDensity {grid-area:2/1/3/-1;height:36px}
+}
+@container (max-width:470px) {
+  #flight .skyline {height:118px}
+  #flight .place,#flight .radio,#flight .first,#flight .second {font-size:12px}
+  #flight .radio {left:37%}
+  #flight .first,#flight .second {left:72%}
+  #flight .caption {padding:4px 6px 5px 8px;gap:4px}
+  #flightStatus {font-size:13px}
+  #flight .caption small {font-size:11px;letter-spacing:0}
+  #flightAction,#flightMedium {padding-inline:9px;font-size:13px;gap:4px;min-height:38px}
+}
+@container (max-width:415px) {
+  #flight .caption {display:grid;grid-template-columns:1.55fr 1fr;gap:5px 8px;padding:5px 8px 8px}
+  #flight .caption div {grid-column:span 2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 6px}
+  #flightAction,#flightMedium {min-height:36px}
+}
+@container (max-width:346px) {
+  #flight .caption div {display:block}
+  #flight .density {font-size:11px;padding-inline:7px}
+  #flight .density b {font-size:13px}
+}
+@media (max-height:450px) and (min-width:540px) {
+  #flight .skyline {height:107px}
+  #flight .place,#flight .radio,#flight .first,#flight .second {font-size:12px}
+}

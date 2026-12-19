@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1028">
+  <title>静默山谷 · 射电干扰实验室</title>
+  <link rel="icon" href="cat.png">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="spectrum.js"></script>
+  <script defer src="fast.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="home-icon" viewBox="0 0 20 20"><path d="M1 9h2V7h2V5h2V3h2V1h2v2h2v2h2v2h2v2h2v2h-2v7h-5v-6H8v6H3v-7H1z"/></symbol>
+    <symbol id="book" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M1 3h7v1h4V3h7v14h-7v1H8v-1H1zm2 2v10h5v1h1V6H7V5zm8 1v10h1v-1h5V5h-4v1z"/></symbol>
+    <symbol id="lab" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 1h8v2h-1v6h2v3h2v3h1v3H2v-3h1v-3h2V9h2V3H6zm3 2v7H7v2h6v-2h-2V3z"/></symbol>
+    <symbol id="cup" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4 2h12v2h4v6h-2v2h-4v1h-3v3h4v2H5v-2h4v-3H6v-1H2v-2H0V4h4zm0 4H2v3h2v1h1zm12 0-1 4h1V9h2V6z"/></symbol>
+    <symbol id="pulse" viewBox="0 0 20 20"><path d="M0 10h4V8h2V4h2V1h2v7h1v5h2V9h2V7h2v3h3v2h-4v-1h-1v5h-2v3h-2v-3H9V9H8V7H7v4H6v1H0z"/></symbol>
+    <symbol id="switch" viewBox="0 0 20 20"><path d="M0 4h4V2h4v2h12v2H8v2H4V6H0zm0 10h12v-2h4v2h4v2h-4v2h-4v-2H0z"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path d="M3 3h3v2h2v2h4V5h2V3h3v3h-2v2h-2v4h2v2h2v3h-3v-2h-2v-2H8v2H6v2H3v-3h2v-2h2V8H5V6H3z"/></symbol>
+    <symbol id="clear-icon" viewBox="0 0 20 20"><path d="M2 2h2v3h2V3h8v2h3v3h2v6h-2v2h-3v2H6v-2H3v-3h3v1h2v1h5v-1h2v-2h1V9h-1V7h-2V6H8v1H6v1h3v2H2z"/></symbol>
+    <symbol id="sound" viewBox="0 0 20 20"><path d="M1 7h3V5h2V3h3v14H6v-2H4v-2H1z"/><path class="off" d="M12 6h2v2h2V6h2v2h-2v4h2v2h-2v-2h-2v2h-2v-2h2V8h-2z"/><path class="on" d="M11 7h2v6h-2zm4-4h2v2h2v10h-2v2h-2v-2h1V5h-1z"/></symbol>
+  </defs>
+</svg>
+<main>
+<header>
+  <a id="home" class="key icon" href="../index.html" aria-label="返回游戏大厅" title="返回游戏大厅"><svg><use href="#home-icon"/></svg></a>
+  <div class="brand"><h1>静默山谷</h1><span>QUIET VALLEY</span></div>
+  <nav aria-label="游戏模式" class="modes">
+    <button id="free" aria-pressed="true"><svg><use href="#lab"/></svg>自由实验</button>
+    <button id="fast" aria-pressed="false"><svg><use href="#pulse"/></svg>真实频段</button>
+    <button id="mission" aria-pressed="false"><svg><use href="#cup"/></svg>排查挑战</button>
+  </nav>
+  <button class="key icon" id="audio" aria-label="游戏音效" title="开启音效" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+  <button class="key" id="help" aria-haspopup="dialog" aria-label="观测手册"><svg><use href="#book"/></svg><span>观测手册</span></button>
+</header>
+<section class="scene panel" aria-label="山谷地图，点击标记开关代表设备">
+  <picture>
+    <source media="(max-width:549px), (max-width:680px) and (min-height:511px)" srcset="mobile.png">
+    <img id="panorama" src="valley.png" alt="星月下的山谷。射电望远镜旁有通信塔、卫星、输电线、飞机和观测站。">
+  </picture>
+  <div id="pins"></div>
+  <div id="fastMap" hidden>
+    <div id="fastPins"></div>
+    <div class="bandLabel"><small>FAST · L 波段模拟　1050–1450 MHz</small>中性氢 21 厘米线　<span>静止频率 1420.406 MHz</span></div>
+  </div>
+  <div id="challengeBanner" hidden></div>
+</section>
+<div class="desk">
+  <section class="panel monitor" aria-labelledby="graphTitle">
+    <div class="row heading">
+      <h2 id="graphTitle"><svg><use href="#pulse"/></svg>观测频谱</h2>
+      <span class="live" id="live">回放中</span>
+      <div class="seg" aria-label="积分方式">
+        <button id="single" aria-pressed="true">单帧</button><button id="mean" aria-pressed="false" title="全部 80 帧的算术平均">平均</button>
+      </div>
+      <button id="pause" class="mini" aria-label="暂停回放" title="暂停回放"><i></i><span>暂停</span></button>
+    </div>
+    <div class="row" id="tuning" hidden>
+      <label for="target">观测目标</label><select id="target"></select>
+      <div class="seg" role="group" aria-label="频率范围">
+        <button id="wide" aria-pressed="true">全频段</button><button id="zoom" aria-pressed="false">放大 H I</button>
+      </div>
+    </div>
+    <div class="row legend"><span class="trace">接收谱</span>
+      <button id="compare" aria-pressed="true" title="显示或隐藏无干扰参考谱">无干扰对照</button>
+      <span class="right" id="readout">相对功率</span>
+    </div>
+    <div class="graph">
+      <canvas id="line" aria-label="模拟频率道上的相对功率曲线，阴影为弱峰窗口"></canvas>
+    </div>
+    <div class="row flowtitle"><h3>时间瀑布图</h3><span id="frame"></span><span class="right scale">弱<i></i>强</span></div>
+    <div class="waterbox">
+      <canvas id="water" role="slider" tabindex="0" aria-label="瀑布图选帧，点击或用上下方向键" aria-valuemin="1" aria-valuemax="80" aria-valuenow="1"></canvas>
+    </div>
+    <div class="meters row">
+      <span><span id="affected">受扰占比</span> <b id="occupied"></b></span>
+      <span><span id="biasLabel">弱峰积分偏高</span> <b id="bias"></b></span>
+      <button id="stats" class="about" aria-label="读懂指标" title="读懂指标">?</button>
+    </div>
+  </section>
+  <section class="panel controls" aria-label="干扰源控制台">
+    <div class="row heading">
+      <h2><svg><use href="#switch"/></svg><span id="controlTitle">干扰源</span></h2>
+      <span id="count"></span>
+      <button class="right mini" id="clear"><svg><use href="#clear-icon"/></svg>全部关闭</button>
+      <span id="score" class="right" hidden></span>
+    </div>
+    <div id="labControls">
+      <div id="groups" aria-label="干扰源类别"></div>
+      <div id="devices"></div>
+      <div id="bandDevices" hidden></div>
+      <label id="gainLabel" class="row" for="gain">干扰强度<input id="gain" type="range" min="10" max="200" value="100" step="5"><output for="gain" id="multiplier">1.00×</output></label>
+    </div>
+    <div id="trial" hidden>
+      <h3 id="task"></h3>
+      <div id="candidates"></div>
+      <button id="next" class="gold" hidden>下一关</button>
+    </div>
+    <aside class="guide">
+      <img src="cat.png" alt="戴耳机的值班猫" width="56" height="56">
+      <div aria-live="polite"><strong id="topic"></strong><p id="tip"></p><button id="pair" hidden></button></div>
+    </aside>
+  </section>
+</div>
+<footer><span id="disclaimer">射电干扰（RFI）教学模拟 · 各频带映射到示意频率道</span><a id="notes" href="sources.html" target="_blank" rel="noopener">科学依据与致谢 ↗</a></footer>
+</main>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <div class="row"><h2 id="manualTitle">观测手册</h2><button class="key icon right dismiss" aria-label="关闭手册"><svg><use href="#close"/></svg></button></div>
+  <div id="how">
+    <h3>自由实验 · 哪台设备盖住了弱峰？</h3>
+    <p>点击地图上的加号，或在五组设备里任选几台。每次开关或调强度，都用同一段 80 帧的模拟观测重新计算。开机时跳到它最亮的一帧。</p>
+    <p>由左到右频率升高，瀑布图从上往下是时间。点一行即可停下看单帧，按上下键逐帧看。切到「平均」看长时间积累的结果，再点「无干扰对照」比较。</p>
+    <p>「排查挑战」里有 5 关。先看谱和亮纹，再试关可疑设备。每关首次排查全对可得一颗星。切回实验再回来可以接着玩。</p>
+  </div>
+  <div id="fastHelp">
+    <h3>真实频段 · 同一颗卫星会挡住所有星系吗？</h3>
+    <p>首次进入时，GPS L2 已开启。先看银河系，再把观测目标换成星系 C，点「放大 H I」对比。切换目标时只有模拟氢线移动，地面接收到的干扰仍在原频率。</p>
+    <p>金线标出目标的 21 厘米线，底色覆盖线心两侧各 0.50 MHz。远方星系的红移 z 越大，观测频率越低。紫色虚线标记静止频率 1420.406 MHz。选银河系时两线重合。</p>
+  </div>
+  <div id="metrics">
+    <h3>读懂指标</h3>
+    <p>接收谱含模拟天文信号、噪声和干扰。虚线是同一噪声下关掉所有设备的结果，两条线在无干扰处重合。纵轴随强度调整，瀑布色标固定，最高色代表相对功率 ≥ 2。</p>
+    <div id="demoMetrics">
+      <p><b>受扰占比</b>统计 80 × 320 个时频格中干扰增量超过 0.1 的比例。<b>弱峰积分偏高</b>用第 198–218 道的干扰增量之和除以已知弱峰分量之和，汇总全部 80 帧。偏高 100% 意味着干扰贡献和弱峰本身一样多。</p>
+      <p>自由实验和排查挑战里，设备的频率和时间尺度都经过重排，不能据此认定真实发射频率，也不能仅凭谱形锁定来源。</p>
+    </div>
+    <div id="fastMetrics" hidden>
+      <p><b>窗内干扰</b>统计哪些已开干扰源在金色窗口内贡献了功率，对应按钮标有「窗内」。<b>H I 积分偏高</b>是这部分额外功率与窗内氢线本身功率之比。两项都用全部 80 帧，切换视野不改变结果。</p>
+      <p>横轴是接收频率（MHz）。全频段把很多道挤在一个像素里，保留峰值，光标显示频格中心。放大后显示线心附近 4 MHz。真实频率配合模拟谱形，齿距参考文献，齿位为演示设定。窗外强信号仍可能影响实际标定。</p>
+    </div>
+  </div>
+  <p>Tab 选控件，Enter 确认。离开或刷新会丢失本局进度。</p>
+  <a href="sources.html" target="_blank" rel="noopener">查看真实频段、出处与模型说明 ↗</a>
+  <button class="gold dismiss">返回观测</button>
+</dialog>
+<dialog id="exit" aria-labelledby="exitTitle">
+  <h2 id="exitTitle">返回游戏大厅？</h2><p>离开后，设备设置和挑战进度不会保留。</p>
+  <div class="row"><button class="key dismiss" autofocus>继续观测</button><a id="leave" class="gold" href="../index.html">返回大厅</a></div>
+</dialog>
+</body>
+</html>
