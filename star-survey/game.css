@@ -193,3 +193,42 @@ dialog .credit,dialog .help {font-size:13px}
   .tools {gap:5px}
   .icon {width:33px;height:34px}
 }
+
+.lang-toggle {font:800 14px/1.1 var(--mono);color:var(--cyan);flex:none}
+dialog .lang-toggle {float:right;margin-left:10px;width:40px;height:34px}
+html:lang(en) .brand {font-size:clamp(19px,1.8vw,27px);letter-spacing:-.02em}
+html:lang(en) .brand small {display:none}
+html:lang(en) .step,html:lang(en) :is(.main,.secondary,.part b,.option b,h1,h2) {letter-spacing:0}
+html:lang(en) h1 {font-size:clamp(25px,2.1vw,33px);line-height:1.25}
+html:lang(en) .step {gap:6px}
+html:lang(en) nav {gap:clamp(6px,1vw,18px)}
+html:lang(en) nav i {width:clamp(12px,1.6vw,32px)}
+html:lang(en) .actions button {padding-inline:6px;gap:6px;line-height:1.25}
+html:lang(en) .switch button {white-space:normal;line-height:1.25}
+html:lang(en) .row b {text-align:right}
+html:lang(en) .label {max-width:95%}
+html:lang(en) .chart p {font-family:inherit}
+@media(min-width:801px) and (max-width:1130px) {
+  html:lang(en) .step {flex-direction:column;font-size:13px;gap:4px}
+  html:lang(en) nav {gap:6px}
+  html:lang(en) nav i {width:10px}
+  html:lang(en) .brand {font-size:18px}
+}
+@media(max-width:800px) {
+  html:lang(en) h1 {font-size:23px}
+  html:lang(en) .step {flex-direction:column;gap:5px;font-size:12px}
+  html:lang(en) nav {gap:2px}
+  html:lang(en) nav i {width:4vw;align-self:flex-start;margin-top:10px}
+  html:lang(en) .brand {font-size:18px;gap:6px}
+  html:lang(en) .switch button {font-size:14px}
+}
+@media(max-width:380px) {
+  .tools {gap:4px}
+  .icon {width:33px;height:34px}
+  .lang-toggle {font-size:13px}
+  html:lang(en) .brand {font-size:16px;gap:5px}
+  html:lang(en) nav i {width:2.5vw}
+  html:lang(en) .step {font-size:11px}
+  html:lang(en) .part {gap:8px;padding-inline:8px}
+  html:lang(en) .actions button {font-size:14px}
+}

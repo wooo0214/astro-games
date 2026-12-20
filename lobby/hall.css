@@ -188,3 +188,28 @@ dialog .play {margin-top:22px;font-size:17px;min-height:48px}
   * {animation:none!important;transition:none!important}
   .meteor {display:none}
 }
+
+.lang-toggle {font:800 14px/1.2 var(--mono);letter-spacing:.02em}
+.tools .lang-toggle {color:#8feafa;padding-bottom:2px}
+dialog .lang-toggle {float:right;border:2px solid #8785c4;color:#8feafa;min-width:42px;min-height:36px;background:#191c49}
+dialog .lang-toggle:focus-visible {outline:3px solid #fff3ca}
+:lang(en) .brand {letter-spacing:.03em}
+html:lang(en) h3 {font-size:clamp(29px,4.2svh,40px);letter-spacing:-.02em}
+html:lang(en) .english {letter-spacing:.13em}
+html:lang(en) .details p {letter-spacing:0;line-height:1.45}
+html:lang(en) dialog p {line-height:1.55}
+dialog b {color:#a5eaff}
+@media(max-width:700px) {
+  html:lang(en) h3 {font-size:28px}
+  html:lang(en) .english {font-size:11px}
+}
+@media(max-width:360px) {
+  .tools {gap:6px}
+  .brand {gap:6px;font-size:15px}
+  .brand img {width:30px}
+}
+@media(max-height:550px) and (min-aspect-ratio:4/3) {
+  html:lang(en) h3 {font-size:24px}
+  html:lang(en) .details p {font-size:13px}
+  h1 {width:min(calc(93% - 234px),340px)}
+}

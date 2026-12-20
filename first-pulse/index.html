@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b112e">
-  <title>星脉寻踪 · First Pulse</title>
+  <title data-en="First Pulse · Astro Games">星脉寻踪 · First Pulse</title>
+  <script src="../lobby/lang.js"></script>
   <link rel="icon" href="cover.png">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="flight.css">
@@ -34,6 +35,7 @@
         <li><b>3</b>双频验证</li>
       </ol>
       <nav aria-label="游戏工具">
+        <button type="button" class="icon lang-toggle">EN</button>
         <button id="sound" class="icon" title="开启音效" aria-label="开启音效" aria-pressed="false"><svg><use href="#mute"/></svg></button>
         <button id="guide" class="icon" title="观测手册与史料" aria-label="观测手册与史料"><svg><use href="#book"/></svg></button>
         <button id="reset" class="icon" title="重新开始" aria-label="重新开始"><svg><use href="#undo"/></svg></button>
@@ -96,7 +98,11 @@
   </main>
   <footer class="wrap"><span id="tip">点击值班猫获取提示</span><a href="sources.html" target="_blank" rel="noopener">史料与致谢 ↗</a></footer>
   <dialog aria-labelledby="dialogTitle">
-    <div class="dialogBar"><h2 id="dialogTitle"></h2><button class="icon" id="dismiss" aria-label="关闭" autofocus>×</button></div>
+    <div class="dialogBar">
+      <h2 id="dialogTitle"></h2>
+      <button type="button" class="icon lang-toggle">EN</button>
+      <button class="icon" id="dismiss" aria-label="关闭" autofocus>×</button>
+    </div>
     <div id="body"></div>
     <form method="dialog" class="actions"><button class="dial" value="cancel">继续观测</button><button class="gold" id="accept" value="ok"></button></form>
   </dialog>

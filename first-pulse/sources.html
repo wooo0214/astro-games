@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>史料与致谢 · 星脉寻踪</title>
+  <title data-en="Sources and credits · First Pulse">史料与致谢 · 星脉寻踪</title>
+  <script src="../lobby/lang.js"></script>
+  <link rel="icon" href="cover.png">
   <link rel="stylesheet" href="flight.css">
   <script defer src="flight.js"></script>
   <style>
@@ -31,45 +33,57 @@
     header, footer { border-color: #3c5269; border-style: solid; }
     header { border-width: 0 0 1px; padding-bottom: .7rem; }
     footer { border-width: 1px 0 0; padding-top: .65rem; margin-top: 1.5rem; }
+    header small { flex: 1 0 18rem; max-width: 100%; }
+    header .lang-toggle {
+      margin-left: auto; min-width: 46px; height: 40px; cursor: pointer;
+      border: 2px solid #888ac4; color: #e3e5ff; background: #22294f;
+      box-shadow: inset 0 -4px #131938; font: bold .9rem system-ui, sans-serif;
+    }
+    header .lang-toggle:is(:focus-visible,:hover) { color: #ffda78; border-color: currentColor; }
+    :lang(en) body { line-height: 1.65; }
+    :lang(en) h1, :lang(en) h2 { line-height: 1.3; }
+    :lang(en) p { margin-block: .9em; }
+    @media (max-width: 620px) { header small { order: 2; flex-basis: 100%; } }
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html">← 返回《星脉寻踪》</a>
-    <small>若本页在新窗口打开，关闭本页即可回到原进度。</small>
+    <a href="index.html" data-en="← Back to First Pulse">← 返回《星脉寻踪》</a>
+    <small data-en="If this opened in a new tab or window, close it to resume your game.">若本页在新窗口打开，关闭本页即可回到原进度。</small>
+    <button class="lang-toggle" type="button">EN</button>
   </header>
   <main>
-    <h1>史料与致谢</h1>
-    <p>1967 年，24 岁的剑桥大学博士生乔丝琳·贝尔（后名乔丝琳·贝尔·伯奈尔）在检查射电望远镜的纸带时，注意到一小段反复出现的杂乱笔迹。她和同事追踪的这个射电源 CP 1919，成为人类发现的第一颗脉冲星。<a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars">读剑桥大学对 Jocelyn Bell Burnell 的访谈</a></p>
+    <h1 data-en="Sources and credits">史料与致谢</h1>
+    <p><span data-en="In 1967, Jocelyn Bell, a 24-year-old PhD student at Cambridge, spotted a small patch of “scruff” on a radio telescope chart. It kept turning up in the same part of the sky. Bell and her colleagues tracked down the source, CP 1919. It was the first pulsar ever discovered. ">1967 年，24 岁的剑桥大学博士生乔丝琳·贝尔（后名乔丝琳·贝尔·伯奈尔）在检查射电望远镜的纸带时，注意到一小段反复出现的杂乱笔迹。她和同事追踪的这个射电源 CP 1919，成为人类发现的第一颗脉冲星。</span><a href="https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars" data-en="Read the Cambridge interview with Jocelyn Bell Burnell">读剑桥大学对 Jocelyn Bell Burnell 的访谈</a></p>
 
-    <h2>三关的纸带从哪里来</h2>
-    <p>前两关取自 <a href="https://www.nobelprize.org/uploads/2018/06/hewish-lecture.pdf#page=3">Antony Hewish 的诺贝尔奖演讲</a>（1974 年，第 176 页）。第三关取自 Hewish、Bell 等人的<a href="https://doi.org/10.1038/217709a0">发现论文</a>（<i>Nature</i> 217, 709–713, 1968）。</p>
+    <h2 data-en="How we reconstructed the charts">三关的纸带从哪里来</h2>
+    <p><span data-en="The first two stages draw on ">前两关取自 </span><a href="https://www.nobelprize.org/uploads/2018/06/hewish-lecture.pdf#page=3" data-en="Antony Hewish’s Nobel Lecture">Antony Hewish 的诺贝尔奖演讲</a><span data-en=" (1974, p. 176). The third uses the ">（1974 年，第 176 页）。第三关取自 Hewish、Bell 等人的</span><a href="https://doi.org/10.1038/217709a0" data-en="discovery paper by Hewish, Bell and colleagues">发现论文</a><span data-en=" (">（</span><i>Nature</i> 217, 709–713, 1968<span data-en=").">）。</span></p>
     <ol>
-      <li><strong>8 月 6 日 · 慢速纸带</strong><br>
-        演讲图 1 中，恒星时 19 时 10 分至 19 时 30 分的记录分成 60 段。每 20 秒统计一次墨迹量，剔除每段最黑的一列，减小网格线的影响。上行曲线按墨迹疏密合成，下行是加入干扰的模拟复查记录。</li>
-      <li><strong>11 月 28 日 · 快速纸带</strong><br>
-        依据演讲图 2 中相隔 20 秒的时标，估读 14 个向下脉冲峰的位置和笔尖偏转量。约第 15 秒处信号太弱，保留空缺。等距尺的容差只用于游戏判定，不能用来估计测量误差。</li>
-      <li><strong>12 月 15 日 · 双频记录</strong><br>
-        从<a href="https://astronomyforchange.org/wp-content/uploads/2021/08/pulsar-hewish-bell-nature-1968.pdf#page=2">论文图 1d</a> 末段分别读出两条曲线中 5 对峰的位置和偏转量，统一重设时间零点。80.5 MHz 的脉冲比 81.5 MHz 的平均晚到约 0.2 秒。</li>
+      <li><strong data-en="6 August · Slow chart">8 月 6 日 · 慢速纸带</strong><br>
+        <span data-en="We split the record from 19:10 to 19:30 sidereal time in Fig. 1 of the lecture into 60 intervals of 20 seconds each. We counted ink pixels in each interval, dropping the darkest column to reduce the effect of grid lines. Those counts set how much the upper trace wiggles. The lower trace simulates another pass with added interference.">演讲图 1 中，恒星时 19 时 10 分至 19 时 30 分的记录分成 60 段。每 20 秒统计一次墨迹量，剔除每段最黑的一列，减小网格线的影响。上行曲线按墨迹疏密合成，下行是加入干扰的模拟复查记录。</span></li>
+      <li><strong data-en="28 November · Fast chart">11 月 28 日 · 快速纸带</strong><br>
+        <span data-en="Time marks 20 seconds apart in Fig. 2 of the lecture gave us a scale. We estimated when 14 pulses arrived and how far the pen dipped each time. The trace near 15 seconds was too faint to read, so we left a gap. The game allows a little leeway when you line up the markers. That tolerance tells us nothing about the measurement uncertainty.">依据演讲图 2 中相隔 20 秒的时标，估读 14 个向下脉冲峰的位置和笔尖偏转量。约第 15 秒处信号太弱，保留空缺。等距尺的容差只用于游戏判定，不能用来估计测量误差。</span></li>
+      <li><strong data-en="15 December · Two frequencies">12 月 15 日 · 双频记录</strong><br>
+        <span data-en="Near the end of ">从</span><a href="https://astronomyforchange.org/wp-content/uploads/2021/08/pulsar-hewish-bell-nature-1968.pdf#page=2" data-en="Fig. 1d of the paper">论文图 1d</a><span data-en=", we read the arrival times and pen deflections for five pairs of peaks. We set the same time origin for both traces. On average, the pulses at 80.5 MHz arrived about 0.2 seconds after those at 81.5 MHz."> 末段分别读出两条曲线中 5 对峰的位置和偏转量，统一重设时间零点。80.5 MHz 的脉冲比 81.5 MHz 的平均晚到约 0.2 秒。</span></li>
     </ol>
 
-    <h2 id="dispersion">同一个脉冲，为什么低频晚到？</h2>
+    <h2 id="dispersion" data-en="Why does the same pulse arrive later at a lower frequency?">同一个脉冲，为什么低频晚到？</h2>
     <div id="flight" role="group" aria-label="星际色散动画"></div>
-    <p>拖动「自由电子密度」，看金色高频波包和青色低频波包相隔多远。再切到真空，看看它们何时到达地球。切回等离子体会恢复刚才的密度。第三关的纸带始终保留历史观测读数。</p>
-    <p>这里假设电波穿过一段长 400 秒差距（pc）的均匀等离子体。路径和频率固定时，<strong>自由电子密度加倍，到达时差也加倍</strong>。把每立方厘米的平均自由电子数从 0.020 调到 0.040，低频就会从晚到约 125 毫秒变为晚到约 250 毫秒。</p>
-    <p>「模拟时差」按冷等离子体的色散公式计算，金色和青色短线分别标出高频和低频的相对到达时刻。路径长度和密度是演示设定。两种频率同时出发，沿同一条视线传播。动画分两行展示，压缩了旅程，放大了速度差和到达时差。</p>
-    <p>假如从脉冲星到地球一路都是真空，同时发出的两种频率的电波就会同时到达。沿途的星际气体中有自由电子，电波的电场会带动它们来回振荡，形成的电流又会影响电波的传播。</p>
-    <p>频率越低，电场换向越慢。在同样强的电场下，电子沿一个方向加速的时间更长，产生的电流也更强。结果，同一脉冲的低频部分传播得稍慢。脉冲的传播速度（群速度）随频率而变，这就是<strong>色散</strong>。</p>
-    <p>在这段星际旅程中，信号相对真空多花的时间近似与频率的平方成反比。频率加倍，这部分延迟就只剩约四分之一。第三关里，80.5 MHz 的峰因此落在 81.5 MHz 的峰右边。你把低频纸带向左移，就是在补偿这段时间差。</p>
-    <p>这五对峰的先后顺序符合星际色散的预期。只看两个频率，还不能独立验证这个平方反比关系。详见《Essential Radio Astronomy》<a href="https://www.cv.nrao.edu/~sransom/web/Ch6.html">第 6.2 节的脉冲延迟</a>和<a href="https://www.cv.nrao.edu/~sransom/web/A4.html">附录 D.1 的电子振荡与群速度</a>。</p>
+    <p data-en="Move the free electron density slider. Watch the gap between the gold wave packet (higher frequency) and the turquoise one (lower frequency). Now try a vacuum. Which reaches Earth first? Switch back to plasma to restore your density setting. The historical readings in stage 3 stay the same throughout.">拖动「自由电子密度」，看金色高频波包和青色低频波包相隔多远。再切到真空，看看它们何时到达地球。切回等离子体会恢复刚才的密度。第三关的纸带始终保留历史观测读数。</p>
+    <p><span data-en="In this model the waves cross 400 parsecs (pc) of uniform plasma. Keep the path and the two frequencies fixed. ">这里假设电波穿过一段长 400 秒差距（pc）的均匀等离子体。路径和频率固定时，</span><strong data-en="Doubling the free electron density doubles the delay between arrivals.">自由电子密度加倍，到达时差也加倍</strong><span data-en=" Raise the average number of free electrons per cubic centimetre from 0.020 to 0.040. The lower frequency now arrives about 250 milliseconds later than the higher one, up from 125 milliseconds.">。把每立方厘米的平均自由电子数从 0.020 调到 0.040，低频就会从晚到约 125 毫秒变为晚到约 250 毫秒。</span></p>
+    <p data-en="The model uses the cold-plasma dispersion formula to calculate the delay. The gold and turquoise ticks mark the two arrival times. We chose the path length and density for this demonstration. Both wave packets leave together and follow the same path. We draw them in separate rows, shorten the journey and exaggerate the differences in speed and arrival time.">「模拟时差」按冷等离子体的色散公式计算，金色和青色短线分别标出高频和低频的相对到达时刻。路径长度和密度是演示设定。两种频率同时出发，沿同一条视线传播。动画分两行展示，压缩了旅程，放大了速度差和到达时差。</p>
+    <p data-en="If the space between the pulsar and Earth were a perfect vacuum, both wave packets would arrive together. But interstellar gas contains free electrons. The electric field of a passing radio wave makes them move back and forth. This creates a current that changes how the wave travels.">假如从脉冲星到地球一路都是真空，同时发出的两种频率的电波就会同时到达。沿途的星际气体中有自由电子，电波的电场会带动它们来回振荡，形成的电流又会影响电波的传播。</p>
+    <p><span data-en="At a lower frequency the field takes longer to reverse. For the same field strength, electrons have more time to accelerate in one direction, so the current is stronger. The lower-frequency part of the pulse travels a little more slowly. Physicists call the speed of a wave packet its group velocity. When that speed depends on frequency, we see ">频率越低，电场换向越慢。在同样强的电场下，电子沿一个方向加速的时间更长，产生的电流也更强。结果，同一脉冲的低频部分传播得稍慢。脉冲的传播速度（群速度）随频率而变，这就是</span><strong data-en="dispersion">色散</strong><span data-en=".">。</span></p>
+    <p data-en="Here the extra travel time compared with a vacuum falls roughly as the inverse square of frequency. Double the frequency and that extra delay drops to a quarter. On the chart in stage 3, each peak at 80.5 MHz sits to the right of its partner at 81.5 MHz. Sliding the lower trace to the left compensates for the delay.">在这段星际旅程中，信号相对真空多花的时间近似与频率的平方成反比。频率加倍，这部分延迟就只剩约四分之一。第三关里，80.5 MHz 的峰因此落在 81.5 MHz 的峰右边。你把低频纸带向左移，就是在补偿这段时间差。</p>
+    <p><span data-en="All five pairs arrive in the order expected from interstellar dispersion. Two frequencies alone cannot establish the inverse-square law. For the underlying physics, see Essential Radio Astronomy, ">这五对峰的先后顺序符合星际色散的预期。只看两个频率，还不能独立验证这个平方反比关系。详见《Essential Radio Astronomy》</span><a href="https://www.cv.nrao.edu/~sransom/web/Ch6.html" data-en="section 6.2 on pulse delays">第 6.2 节的脉冲延迟</a><span data-en=" and ">和</span><a href="https://www.cv.nrao.edu/~sransom/web/A4.html" data-en="appendix D.1 on electron motion and group velocity">附录 D.1 的电子振荡与群速度</a><span data-en=".">。</span></p>
 
-    <h2>纸带能告诉我们什么</h2>
-    <p>11 月的短记录只能粗估周期。论文报告的观测周期 1.33733 ± 0.00001 秒，来自以 1967 年 12 月 18 日 14:18 UT 为中心的 6 小时跟踪观测。</p>
-    <p>发现论文曾讨论白矮星或中子星振荡的可能。天文学家后来才明白，脉冲星是自转的中子星。它的射电波束随自转扫过地球，我们便接收到一串脉冲。<a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/">查看 NASA 的脉冲星介绍</a></p>
+    <h2 data-en="What can the charts tell us?">纸带能告诉我们什么</h2>
+    <p data-en="The short November recording gives only a rough estimate of the period. The precise observed period in the paper, 1.33733 ± 0.00001 s, came from six hours of tracking centred on 14:18 UT on 18 December 1967.">11 月的短记录只能粗估周期。论文报告的观测周期 1.33733 ± 0.00001 秒，来自以 1967 年 12 月 18 日 14:18 UT 为中心的 6 小时跟踪观测。</p>
+    <p><span data-en="In their discovery paper, the team considered whether a white dwarf or a neutron star might be oscillating. Astronomers later realised that pulsars are spinning neutron stars. We detect a pulse each time a radio beam sweeps across Earth. ">发现论文曾讨论白矮星或中子星振荡的可能。天文学家后来才明白，脉冲星是自转的中子星。它的射电波束随自转扫过地球，我们便接收到一串脉冲。</span><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/" data-en="Read NASA’s introduction to pulsars">查看 NASA 的脉冲星介绍</a></p>
   </main>
   <footer>
-    <p>感谢剑桥大学与 Churchill Archives Centre 保存并展示发现史料。访谈中两张纸带图的档号为 HWSH Acc 355。<a href="https://archives.chu.cam.ac.uk/collections/research-guides/misc-109/">档案馆网站</a>经 Hewish 许可展示 8 月的纸带原图。</p>
-    <p>三关均按图上读数重新绘制，精度有限。笔尖偏转量经归一化，仅表示相对强弱，未经流量密度定标。脉冲形状、噪声、背景与声音由程序合成。游戏采用原创像素画和系统字体，未收录原图、照片、录音或其他外部素材，未获上述机构背书。</p>
+    <p><span data-en="We thank the University of Cambridge and the Churchill Archives Centre for preserving and sharing these records. Both charts in the interview carry the reference HWSH Acc 355. The ">感谢剑桥大学与 Churchill Archives Centre 保存并展示发现史料。访谈中两张纸带图的档号为 HWSH Acc 355。</span><a href="https://archives.chu.cam.ac.uk/collections/research-guides/misc-109/" data-en="archives website">档案馆网站</a><span data-en=" displays the August chart with Hewish’s permission.">经 Hewish 许可展示 8 月的纸带原图。</span></p>
+    <p data-en="All three stages use approximate readings from published figures. We rescaled the pen deflections to show relative strength. They have no flux density calibration. The game synthesises the pulse shapes, noise, background and sound. It uses original pixel art and system fonts and includes no original charts, photographs, recordings or other external assets. The institutions named here have not endorsed the game.">三关均按图上读数重新绘制，精度有限。笔尖偏转量经归一化，仅表示相对强弱，未经流量密度定标。脉冲形状、噪声、背景与声音由程序合成。游戏采用原创像素画和系统字体，未收录原图、照片、录音或其他外部素材，未获上述机构背书。</p>
   </footer>
 </body>
 </html>

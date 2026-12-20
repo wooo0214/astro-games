@@ -122,3 +122,18 @@
   #flight .skyline {height:107px}
   #flight .place,#flight .radio,#flight .first,#flight .second {font-size:12px}
 }
+:root:lang(en) #flight .caption small {letter-spacing:normal}
+:root:lang(en) #flightMedium {min-width:8.5em}
+:root:lang(en) #flightAction {min-width:7em}
+@container (max-width:530px) {
+  :root:lang(en) #flight .density {grid-template-columns:1fr auto;gap:0 6px;padding:5px 9px 0}
+  :root:lang(en) #flightDensity {grid-area:2/1/3/-1;height:36px}
+  :root:lang(en) #flight .caption {display:grid;grid-template-columns:1.3fr 1fr;gap:6px;padding:6px 8px 8px}
+  :root:lang(en) #flight .caption div {grid-column:span 2;display:block}
+}
+@container (max-width:370px) {
+  :root:lang(en) #flight .density {grid-template-columns:1fr auto}
+  :root:lang(en) #flight .density label {display:block}
+  :root:lang(en) #flight .radio {left:34%}
+  :root:lang(en) #flight .first,:root:lang(en) #flight .second {left:71%}
+}

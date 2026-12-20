@@ -164,3 +164,22 @@ body:has(#baseline[open]) {overflow:hidden}
   .top .brand small {font-size:8px;letter-spacing:.1em}
   #openLab {padding-inline:5px}
 }
+
+.lab-head .lang-toggle {margin-left:auto}
+#labClose {margin-left:0}
+html:lang(en) .lab-results strong {font-size:14px;letter-spacing:normal}
+html:lang(en) #labFinding {text-align:right}
+html:lang(en) .lab-read {line-height:1.35}
+@media(max-width:860px){
+  html:lang(en) .lab-results strong {font-size:12px}
+  html:lang(en) .lab-spacing {flex-wrap:wrap}
+}
+@media(max-width:700px){
+  .lab-head canvas {display:none}
+  .lab-head .tool {width:35px;height:36px}
+  html:lang(en) .lab-step {font-size:clamp(11px,2.9vw,12px)}
+  html:lang(en) #labPlay {width:60px}
+  html:lang(en) .lab-spacing {flex-direction:column;gap:0}
+  html:lang(en) .lab-spacing output {margin-left:0}
+  html:lang(en) .lab-spacing b {line-height:1.55}
+}

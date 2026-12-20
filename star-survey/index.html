@@ -7,6 +7,8 @@
   <title>巡星计划 · Orbital Quest</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="game.css">
+  <script src="../lobby/lang.js"></script>
+  <script defer src="english.js"></script>
   <script defer src="survey.js"></script>
   <script defer src="desi.js"></script>
   <script defer src="art.js"></script>
@@ -21,6 +23,7 @@
       </a><div>巡星计划<small>ORBITAL QUEST</small></div></div>
       <nav aria-label="飞行进度" id="steps"></nav>
       <div class="tools">
+        <button type="button" class="icon lang-toggle">EN</button>
         <button id="sound" class="icon" title="开启音效" aria-label="开启音效"></button>
         <button id="manual" class="icon" title="任务手册与数据来源" aria-label="任务手册与数据来源"></button>
         <button id="restart" class="icon" title="重新开始" aria-label="重新开始"></button>
@@ -37,7 +40,7 @@
     </section>
     <section class="frame"><div id="console"></div></section>
   </main>
-  <dialog id="modal"><div id="paper"></div></dialog>
+  <dialog id="modal"><button type="button" class="icon lang-toggle">EN</button><div id="paper"></div></dialog>
   <noscript>需要在浏览器中启用 JavaScript 才能开始任务。</noscript>
 </body>
 </html>

@@ -60,3 +60,8 @@ music.addEventListener('click', () => {
   updateAudio();
 });
 document.addEventListener('visibilitychange',updateAudio);
+
+AstroLang.register({
+  '开启大厅音乐': 'Turn on lobby music',
+  '关闭大厅音乐': 'Turn off lobby music'
+});

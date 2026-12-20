@@ -2,6 +2,44 @@
    Their separation, wave spacing and differential delay are exaggerated. */
 const pulseFlight = (() => {
   'use strict';
+  AstroLang.register({
+    '星际色散动画':'Interstellar dispersion animation',
+    '脉冲星':'Pulsar',
+    '星际等离子体':'Interstellar plasma',
+    '真空':'Vacuum',
+    '地球':'Earth',
+    '高频 81.5 MHz':'High · 81.5 MHz',
+    '低频 80.5 MHz':'Low · 80.5 MHz',
+    '先到':'First',
+    '后到':'Later',
+    '同时到':'Together',
+    '自由电子密度':'Free electron density',
+    '模拟时差':'Model delay',
+    '电子密度越高，到达时差越大':'More electrons, longer delay',
+    '同一脉冲的两个频率同时出发':'Both frequencies leave together',
+    '穿过等离子体，低频逐渐落后':'The lower frequency falls behind',
+    '高频已到地球，低频还在途中':'The higher frequency reaches Earth first',
+    '电子密度越高，低频落后越多':'Denser plasma delays the lower frequency more',
+    '在真空中，同时出发，同时到达':'In a vacuum, both arrive together',
+    '两种频率都以光速传播，始终对齐':'Both travel at the speed of light',
+    '高频和低频同时到达地球':'Both reach Earth together',
+    '模拟路径 400 pc · 画面放大时差':'400 pc model · Delay exaggerated',
+    '真空假设 · 实测纸带不变':'Vacuum model · Charts unchanged',
+    '同一脉冲的两种频率同时出发。穿过星际等离子体时，低频传播稍慢，高频先到地球。':'Both frequencies leave the pulsar together. In interstellar plasma, the lower-frequency pulse travels a little slower, so the higher-frequency pulse reaches Earth first.',
+    '同一脉冲的两种频率同时出发，在真空中始终并行，同时到达地球。':'Both frequencies leave the pulsar together, keep pace in a vacuum and reach Earth at the same time.',
+    '切到真空':'Try vacuum',
+    '切到等离子体':'Try plasma',
+    '暂停':'Pause',
+    '播放':'Play',
+    '重播':'Replay',
+    '继续':'Resume',
+    '播放传播动画':'Play the pulse animation',
+    '暂停传播动画':'Pause the pulse animation',
+    '继续传播动画':'Resume the pulse animation',
+    '重播传播动画':'Replay the pulse animation'
+  }, [
+    [/^每立方厘米 ([\d.]+) 个自由电子，模拟到达时差 (\d+) 毫秒$/, '$1 free electrons per cubic centimetre, model delay $2 milliseconds']
+  ]);
   const panel=document.querySelector('#flight');
   panel.innerHTML=`
     <div class="skyline">

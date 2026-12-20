@@ -146,9 +146,9 @@ const Paint=(()=>{
       line(g,cx,136,cx,170,blue,3);line(g,cx,170,240,170,blue,3);
       const pulse=Math.max(0,Math.min(1,(t-(i?.57:.27))/.38));
       box(g,cx+(240-cx)*pulse-5,166,10,9,i?gold:aqua);
-      text(g,(i?'B  后到':'A  先到'),cx,156,i?gold:aqua,16);
+      text(g,i?AstroLang.t('B  后到','B  later'):AstroLang.t('A  先到','A  first'),cx,156,i?gold:aqua,16);
     });
-    box(g,188,153,104,35,'#347084');box(g,190,155,100,31,'#143347');text(g,'互相关',240,176,aqua,17);
+    box(g,188,153,104,35,'#347084');box(g,190,155,100,31,'#143347');text(g,AstroLang.t('互相关','Correlate'),240,176,aqua,16);
     text(g,'Δt ≈ '+round(data.ns)+' ns',245,78,gold,17);
   }
   function waves(canvas,tr){

@@ -7,8 +7,10 @@
   <title>静默山谷 · 射电干扰实验室</title>
   <link rel="icon" href="cat.png">
   <link rel="stylesheet" href="game.css">
+  <script src="../lobby/lang.js"></script>
   <script defer src="spectrum.js"></script>
   <script defer src="fast.js"></script>
+  <script defer src="english.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -28,12 +30,13 @@
 <main>
 <header>
   <a id="home" class="key icon" href="../index.html" aria-label="返回游戏大厅" title="返回游戏大厅"><svg><use href="#home-icon"/></svg></a>
-  <div class="brand"><h1>静默山谷</h1><span>QUIET VALLEY</span></div>
+  <div class="brand"><h1>静默山谷</h1><span data-zh-only>QUIET VALLEY</span><span data-en-only hidden>RADIO LAB</span></div>
   <nav aria-label="游戏模式" class="modes">
     <button id="free" aria-pressed="true"><svg><use href="#lab"/></svg>自由实验</button>
     <button id="fast" aria-pressed="false"><svg><use href="#pulse"/></svg>真实频段</button>
     <button id="mission" aria-pressed="false"><svg><use href="#cup"/></svg>排查挑战</button>
   </nav>
+  <button type="button" class="key lang-toggle">EN</button>
   <button class="key icon" id="audio" aria-label="游戏音效" title="开启音效" aria-pressed="false"><svg><use href="#sound"/></svg></button>
   <button class="key" id="help" aria-haspopup="dialog" aria-label="观测手册"><svg><use href="#book"/></svg><span>观测手册</span></button>
 </header>
@@ -109,28 +112,30 @@
 <footer><span id="disclaimer">射电干扰（RFI）教学模拟 · 各频带映射到示意频率道</span><a id="notes" href="sources.html" target="_blank" rel="noopener">科学依据与致谢 ↗</a></footer>
 </main>
 <dialog id="manual" aria-labelledby="manualTitle">
-  <div class="row"><h2 id="manualTitle">观测手册</h2><button class="key icon right dismiss" aria-label="关闭手册"><svg><use href="#close"/></svg></button></div>
+  <div class="row"><h2 id="manualTitle">观测手册</h2><button type="button" class="key lang-toggle right">EN</button><button class="key icon dismiss" aria-label="关闭手册"><svg><use href="#close"/></svg></button></div>
   <div id="how">
     <h3>自由实验 · 哪台设备盖住了弱峰？</h3>
-    <p>点击地图上的加号，或在五组设备里任选几台。每次开关或调强度，都用同一段 80 帧的模拟观测重新计算。开机时跳到它最亮的一帧。</p>
-    <p>由左到右频率升高，瀑布图从上往下是时间。点一行即可停下看单帧，按上下键逐帧看。切到「平均」看长时间积累的结果，再点「无干扰对照」比较。</p>
-    <p>「排查挑战」里有 5 关。先看谱和亮纹，再试关可疑设备。每关首次排查全对可得一颗星。切回实验再回来可以接着玩。</p>
+    <p data-en="Choose a + on the map or any of the devices in the five groups. Each switch or change in strength replays the same 80 simulated frames. Turning a device on takes you to its brightest frame.">点击地图上的加号，或在五组设备里任选几台。每次开关或调强度，都用同一段 80 帧的模拟观测重新计算。开机时跳到它最亮的一帧。</p>
+    <p data-en="Frequency increases to the right. In the waterfall, time runs from top to bottom. Tap a row to pause, then use the up and down arrow keys to step through frames. Try Mean to average all 80 frames. Select RFI-free to show or hide the reference spectrum.">由左到右频率升高，瀑布图从上往下是时间。点一行即可停下看单帧，按上下键逐帧看。切到「平均」看长时间积累的结果，再点「无干扰对照」比较。</p>
+    <p data-en="In Challenge mode, study the spectrum and the bright streaks. Try switching off a suspect. Earn a star in each of five rounds by finding every active source without a wrong guess. Visit Free Lab at any time and come back to finish the round.">「排查挑战」里有 5 关。先看谱和亮纹，再试关可疑设备。每关首次排查全对可得一颗星。切回实验再回来可以接着玩。</p>
   </div>
   <div id="fastHelp">
     <h3>真实频段 · 同一颗卫星会挡住所有星系吗？</h3>
-    <p>首次进入时，GPS L2 已开启。先看银河系，再把观测目标换成星系 C，点「放大 H I」对比。切换目标时只有模拟氢线移动，地面接收到的干扰仍在原频率。</p>
-    <p>金线标出目标的 21 厘米线，底色覆盖线心两侧各 0.50 MHz。远方星系的红移 z 越大，观测频率越低。紫色虚线标记静止频率 1420.406 MHz。选银河系时两线重合。</p>
+    <p data-en="GPS L2 starts on. Look at the Milky Way, switch to Galaxy C and select Zoom H I. Only the simulated hydrogen line moves. The satellite signal stays at the same frequency at the telescope.">首次进入时，GPS L2 已开启。先看银河系，再把观测目标换成星系 C，点「放大 H I」对比。切换目标时只有模拟氢线移动，地面接收到的干扰仍在原频率。</p>
+    <p data-en="The gold marker shows the 21 cm line of neutral hydrogen (H I). The shaded window extends 0.50 MHz on each side. The larger a galaxy’s redshift z, the lower the frequency we receive. The purple dashed marker shows the rest frequency, 1420.406 MHz. Both markers coincide for our Milky Way example.">金线标出目标的 21 厘米线，底色覆盖线心两侧各 0.50 MHz。远方星系的红移 z 越大，观测频率越低。紫色虚线标记静止频率 1420.406 MHz。选银河系时两线重合。</p>
   </div>
   <div id="metrics">
     <h3>读懂指标</h3>
-    <p>接收谱含模拟天文信号、噪声和干扰。虚线是同一噪声下关掉所有设备的结果，两条线在无干扰处重合。纵轴随强度调整，瀑布色标固定，最高色代表相对功率 ≥ 2。</p>
+    <p data-en="The received spectrum includes the simulated sky signal, noise and radio frequency interference (RFI). The dashed reference uses the same noise with every device off. The curves coincide where there is no interference. The vertical scale adjusts to the signal. The waterfall colors stay fixed, with the hottest color at relative power 2 and above.">接收谱含模拟天文信号、噪声和干扰。虚线是同一噪声下关掉所有设备的结果，两条线在无干扰处重合。纵轴随强度调整，瀑布色标固定，最高色代表相对功率 ≥ 2。</p>
     <div id="demoMetrics">
-      <p><b>受扰占比</b>统计 80 × 320 个时频格中干扰增量超过 0.1 的比例。<b>弱峰积分偏高</b>用第 198–218 道的干扰增量之和除以已知弱峰分量之和，汇总全部 80 帧。偏高 100% 意味着干扰贡献和弱峰本身一样多。</p>
-      <p>自由实验和排查挑战里，设备的频率和时间尺度都经过重排，不能据此认定真实发射频率，也不能仅凭谱形锁定来源。</p>
+      <p data-zh-only><b>受扰占比</b>统计 80 × 320 个时频格中干扰增量超过 0.1 的比例。<b>弱峰积分偏高</b>用第 198–218 道的干扰增量之和除以已知弱峰分量之和，汇总全部 80 帧。偏高 100% 意味着干扰贡献和弱峰本身一样多。</p>
+      <p data-en-only hidden><b>RFI fraction</b> counts the share of the 80 × 320 time–frequency cells where interference adds more than 0.1 in relative power. <b>Weak line bias</b> compares the extra power in channels 198–218 with the power from the weak line alone, summed over all 80 frames. At 100%, interference adds as much power as the line itself.</p>
+      <p data-en="Free Lab and Challenge use rescaled frequencies and times. The display cannot tell you a device’s actual frequency. Different sources can also produce similar patterns.">自由实验和排查挑战里，设备的频率和时间尺度都经过重排，不能据此认定真实发射频率，也不能仅凭谱形锁定来源。</p>
     </div>
     <div id="fastMetrics" hidden>
-      <p><b>窗内干扰</b>统计哪些已开干扰源在金色窗口内贡献了功率，对应按钮标有「窗内」。<b>H I 积分偏高</b>是这部分额外功率与窗内氢线本身功率之比。两项都用全部 80 帧，切换视野不改变结果。</p>
-      <p>横轴是接收频率（MHz）。全频段把很多道挤在一个像素里，保留峰值，光标显示频格中心。放大后显示线心附近 4 MHz。真实频率配合模拟谱形，齿距参考文献，齿位为演示设定。窗外强信号仍可能影响实际标定。</p>
+      <p data-zh-only><b>窗内干扰</b>统计哪些已开干扰源在金色窗口内贡献了功率，对应按钮标有「窗内」。<b>H I 积分偏高</b>是这部分额外功率与窗内氢线本身功率之比。两项都用全部 80 帧，切换视野不改变结果。</p>
+      <p data-en-only hidden><b>In window</b> shows which active source adds power inside the gold window, or how many if there are several. Look for the same label on each switch. <b>H I bias</b> compares this extra power with the power of the hydrogen line alone. Both use all 80 frames. Zooming leaves the results unchanged.</p>
+      <p data-en="The horizontal axis gives received frequency in MHz. In Full band, each column shows the peak across many channels. The pointer gives the column’s center frequency. Zoom H I shows 4 MHz around the line. The signal shapes are simulated. The comb spacing comes from observations, but we chose the peak positions. In real data, strong signals outside the window can still affect calibration.">横轴是接收频率（MHz）。全频段把很多道挤在一个像素里，保留峰值，光标显示频格中心。放大后显示线心附近 4 MHz。真实频率配合模拟谱形，齿距参考文献，齿位为演示设定。窗外强信号仍可能影响实际标定。</p>
     </div>
   </div>
   <p>Tab 选控件，Enter 确认。离开或刷新会丢失本局进度。</p>
@@ -138,8 +143,8 @@
   <button class="gold dismiss">返回观测</button>
 </dialog>
 <dialog id="exit" aria-labelledby="exitTitle">
-  <h2 id="exitTitle">返回游戏大厅？</h2><p>离开后，设备设置和挑战进度不会保留。</p>
-  <div class="row"><button class="key dismiss" autofocus>继续观测</button><a id="leave" class="gold" href="../index.html">返回大厅</a></div>
+  <div class="row"><h2 id="exitTitle">返回游戏大厅？</h2><button type="button" class="key lang-toggle right">EN</button></div><p>离开后，设备设置和挑战进度不会保留。</p>
+  <div class="row exit-actions"><button class="key dismiss" autofocus>继续观测</button><a id="leave" class="gold" href="../index.html">返回大厅</a></div>
 </dialog>
 </body>
 </html>

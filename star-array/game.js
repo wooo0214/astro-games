@@ -57,7 +57,8 @@
   }
   function modal(title,html,confirm,fn,cancel='继续本局'){
     const box=$('#modal');
-    box.innerHTML='<h2 id="modalTitle">'+title+'</h2>'+html+'<div class="act">'+btn('close',fn?cancel:'知道了')+(fn?btn('ok',confirm,'primary'):'')+'</div>';
+    box.innerHTML='<div class="modal-head"><h2 id="modalTitle">'+title+'</h2><button type="button" class="tool lang-toggle">EN</button></div>'+html+'<div class="act">'+btn('close',fn?cancel:'知道了')+(fn?btn('ok',confirm,'primary'):'')+'</div>';
+    $('#close').autofocus=true;
     $('#close').onclick=()=>box.close();
     if(fn)$('#ok').onclick=()=>{box.close();fn()};
     box.showModal();
@@ -196,8 +197,13 @@
     }
     flow(0);bindSlider('lag',sync);sync(0);
   }
+  // With reduced motion the schematic is static, so repaint its labels on demand.
+  window.addEventListener('astro-language',()=>{
+    if(state.stage===2&&motion.matches)D.path($('#flow'),state.delay,.8);
+  });
   const pairs=()=>state.s===1?[[0,4],[1,6],[3,7]]:[[0,1],[0,9],[10,11]];
   function observing(){
+    const scanLabels=['升起侧','过中天','落下侧'];
     prompt('让地球转一转','每对天线提供一种条纹。选择观测时段，看看地球自转给我们补了哪些方向。');
     $('#deck').innerHTML=`<div class="grid">
       <section>${title('天线配对','12 面 · 66 对')}
@@ -210,7 +216,7 @@
         <div class="plots">
         ${fig('uv','以波长为单位的东向 u、北向 v 采样与共轭点','采样平面 · kλ',288)}
         ${fig('beam','点源经当前基线采样后的响应','点源响应 · 脏波束',288)}</div>
-        <div class="timeline">${['升起侧','过中天','落下侧'].map((v,i)=>btn('scan'+i,v+'<small>H = '+['−3','0','+3'][i]+' h</small>','chip')).join('')}</div>
+        <div class="timeline">${scanLabels.map((v,i)=>btn('scan'+i,v+'<small>H = '+['−3','0','+3'][i]+' h</small>','chip')).join('')}</div>
         <div class="sub" id="coverage" role="status"></div>
       </section></div>`;
     all('#pairs button').forEach((b,i)=>b.onclick=()=>{state.pair=i;showScan()});
@@ -218,7 +224,7 @@
       if(state.scans.length>=state.allow){say('申请的机时已经用完。可切换基线查看采样，或送入校准室。');return}
       if(state.scans.includes(i)){say('这一段已经记录。再点一个未完成的时段，试试不同的投影。');return}
       state.scans.push(i);state.scans.sort();state.data=S.observe(state);
-      b.classList.add('done');b.setAttribute('aria-pressed','true');b.firstChild.textContent='✓ '+b.firstChild.textContent;
+      b.classList.add('done');b.setAttribute('aria-pressed','true');b.firstChild.textContent='✓ '+scanLabels[i];
       showScan();
       if(state.scans.length===state.allow)say((state.allow===3?'三个时段都已收齐。':'快照完成。')+' 脏波束中心以外的花纹就是旁瓣。现在检查可见度。','good');
       else say('金色点是所选基线和它的共轭。再选一个时段补采样，或直接用已有数据继续。','good');
@@ -429,18 +435,19 @@
     out.width=960;out.height=1240;
     g.fillStyle='#101b37';g.fillRect(0,0,960,1240);
     function write(str,x,y,size,color='#e8f1ff'){
-      g.fillStyle=color;g.font='600 '+size+'px system-ui,sans-serif';g.fillText(str,x,y);
+      g.fillStyle=color;g.font='600 '+size+'px system-ui,sans-serif';g.fillText(str,x,y,out.width-x-70);
     }
     const a=site(),m=target(),f=state.frame,pix=m.fov/S.N;
-    write('星阵合鸣  /  '+m.name,76,88,44,'#ffd57b');
-    write('STAR ARRAY     '+m.code+'    ·    教学模拟    /    非实测数据',76,142,24,'#7af3e4');
+    const t=AstroLang.t;
+    write(t('星阵合鸣','Star Array')+'  /  '+arrayLabel(m.name),76,88,44,'#ffd57b');
+    write('STAR ARRAY     '+m.code+t('    ·    教学模拟    /    非实测数据','    ·    Educational simulation    /    Synthetic data'),76,142,24,'#7af3e4');
     const tile=document.createElement('canvas');tile.width=tile.height=800;
     D.field(tile,state.clean.restored,Math.max(...state.clean.restored),state.pa);
     g.drawImage(tile,80,183);
-    write(a.name+'   '+a.configs[state.k]+'   ·   '+m.freq+' GHz   ·   '+state.scans.length*20+' min   ·   '+(state.weight?'均匀':'自然')+'权重',80,1042,28);
-    write('图宽 '+m.fov+'″    波束约 '+angle(f.bx*pix)+' × '+angle(f.by*pix)+'     CLEAN '+state.clean.count+' 次',80,1096,26);
-    write('位置角读数 '+state.axis+'°    输入 '+state.pa+'°（虚线）    北上东左  ·  亮度归一化',80,1150,24);
-    write('模拟天线 12 面    时角 '+state.scans.map(i=>S.slots[i]).join(' / ')+' h    种子 '+state.seed,80,1202,22,'#adc6e1');
+    write(a.name+'   '+arrayLabel(a.configs[state.k])+'   ·   '+m.freq+' GHz   ·   '+state.scans.length*20+' min   ·   '+arrayLabel(state.weight?'均匀权重':'自然权重')+t('',' weighting'),80,1042,28);
+    write(t('图宽 ','Field ')+m.fov+t('″    波束约 ','″    Beam ≈ ')+angle(f.bx*pix)+' × '+angle(f.by*pix)+'     CLEAN '+state.clean.count+t(' 次',' iterations'),80,1096,26);
+    write(t('位置角读数 ','PA ')+state.axis+t('°    输入 ','°    Model ')+state.pa+t('°（虚线）    北上东左  ·  亮度归一化','° (dashed)    N up, E left  ·  Normalized brightness'),80,1150,24);
+    write(t('模拟天线 12 面    时角 ','12 simulated antennas    Hour angle ')+state.scans.map(i=>S.slots[i]).join(' / ')+t(' h    种子 ',' h    Seed ')+state.seed,80,1202,22,'#adc6e1');
     const link=document.createElement('a');link.download='Star-Array-'+m.code+'.png';link.href=out.toDataURL();link.click();
     say('已生成本局恢复图的 PNG 报告，包含读数、波束和模拟参数。');
   }

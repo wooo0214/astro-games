@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a1127">
-  <title>干涉成像手册 · 星阵合鸣</title>
+  <title data-en="A guide to interferometric imaging · Star Array">干涉成像手册 · 星阵合鸣</title>
+  <script src="../lobby/lang.js"></script>
   <link rel="icon" href="cover.png">
   <link rel="stylesheet" href="game.css">
   <style>
     main.guide{max-width:820px;width:92%;margin:30px auto 50px;line-height:1.9}
-    nav{display:flex;justify-content:space-between;margin-bottom:15px;gap:12px}
+    nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;gap:12px}
     .banner{position:relative;overflow:hidden;border:2px solid #49577e;border-radius:8px}
     .banner img{width:100%;min-height:180px;object-fit:cover;object-position:70% 50%}
     h1{position:absolute;left:5%;top:30%;font-size:clamp(23px,3vw,34px);line-height:1.5;color:#ffefb9;text-shadow:0 3px 4px #0a1127}
@@ -22,74 +23,110 @@
     .guide .links{font-size:14px;line-height:2;color:#afc0df}
     .guide .links a{margin-right:12px;display:inline}
     .guide code{font:600 .94em var(--mono);color:#ffc977}
+    html:lang(en) .guide{line-height:1.72}
+    html:lang(en) .guide h1{max-width:90%;top:50%;transform:translateY(-50%);line-height:1.2}
+    html:lang(en) .guide h1 small{font-size:.52em;margin-top:10px}
+    html:lang(en) .guide h2{text-wrap:balance}
+    .guide :is(h2,h3){scroll-margin-top:12px}
+    @media(max-width:500px){html:lang(en) .guide nav{font-size:14px;gap:6px}}
     @media(max-width:500px){main.guide{font-size:15px;margin-top:18px}.guide h2{font-size:18px}.banner img{opacity:.76}}
   </style>
 </head>
 <body>
 <main class="guide">
-  <nav><a href="index.html">新开一局</a><a href="../index.html">返回游戏大厅</a></nav>
-  <div class="banner"><img src="vla.png" width="600" alt="暮色中的 VLA 像素天线群"><h1>干涉成像手册<small>星阵合鸣 · STAR ARRAY</small></h1></div>
+  <nav><a href="index.html" data-en="New game">新开一局</a><a href="../index.html" data-en="Back to lobby">返回游戏大厅</a><button type="button" class="tool lang-toggle">EN</button></nav>
+  <div class="banner"><img src="vla.png" width="600" data-en-alt="Pixel art of the VLA at dusk" alt="暮色中的 VLA 像素天线群"><h1 data-en="Radio interferometry">干涉成像手册<small data-en="STAR ARRAY · FIELD GUIDE">星阵合鸣 · STAR ARRAY</small></h1></div>
   <section>
-    <h2>一对天线，能“看见”什么？</h2>
-    <p>想象你在看两盏靠得很近的灯。粗条纹扫过它们时，两盏灯差不多一起变亮、一起变暗。换一组细条纹，就可能一盏在亮处，另一盏在暗处。把条纹转个方向，结果又会改变。干涉阵正是借这些差别判断亮点有多近、沿哪条轴排列。</p>
-    <p>游戏里的三个天体、校准源和观测数据都是<strong>教学模拟</strong>。试着在成图室打开「条纹怎样叠成图」，用滑块从一个样本加到整批。每条花纹都由你这局的数据计算出来。若从游戏中打开了本页，关闭这个标签即可继续原进度。</p>
+    <h2 data-en="What can two antennas see?">一对天线，能“看见”什么？</h2>
+    <p data-zh-only>想象你在看两盏靠得很近的灯。粗条纹扫过它们时，两盏灯差不多一起变亮、一起变暗。换一组细条纹，就可能一盏在亮处，另一盏在暗处。把条纹转个方向，结果又会改变。干涉阵正是借这些差别判断亮点有多近、沿哪条轴排列。</p>
+    <p data-en-only hidden>Imagine two nearby lights behind a moving pattern of bright and dark stripes. With broad stripes, both lights fade and brighten together. With narrow stripes, one light may be in the dark while the other shines. Rotate the stripes and the result changes again. Radio astronomers use these patterns, called <strong>fringes</strong>, to work out how far apart two sources are and which way they line up.</p>
+    <p data-zh-only>游戏里的三个天体、校准源和观测数据都是<strong>教学模拟</strong>。试着在成图室打开「条纹怎样叠成图」，用滑块从一个样本加到整批。每条花纹都由你这局的数据计算出来。若从游戏中打开了本页，关闭这个标签即可继续原进度。</p>
+    <p data-en-only hidden>All three targets, the calibration source and the measurements in Star Array are <strong>simulated</strong>. At the imaging stage, open “How do fringes form an image?” Move the slider from one sample to the full set. Every pattern comes from the data you collected in this game. If you opened this guide from the game, close this tab to resume.</p>
   </section>
   <section id="labNotes">
-    <h2>基线实验 · 为什么提高频率也能看得更细？</h2>
-    <p>打开「基线实验」，保留起始的 1.80 km 间距。依次点 115、230、460 GHz，看条纹变密，再看亮度剖面从一座峰变成两座峰。两个亮峰的实际间隔始终是 0.24″。滑块也可以用方向键调整。暂停后点各步骤查看结果，返回游戏可继续本局。</p>
-    <p>真空中，波长 <code>λ = c/ν</code>，其中 c 是光速，ν 是观测频率。把频率从 115 GHz 加倍到 230 GHz，波长从约 2.61 mm 缩短到 1.30 mm。相同的路程差能容纳两倍的波长数，条纹间距减半。电波传播速度不变，两面天线的到达时差也不变。</p>
-    <p><strong>再试一个对照。</strong>先选 1.80 km、460 GHz，再选长基线 3.60 km、230 GHz。天线间距和波长一起加倍，投影基线包含的波长数相同。这两组的条纹、合成图和角分辨率相同，但第二组的几何时延加倍。</p>
-    <h3>同一条基线，有两个不同的投影</h3>
-    <p>令天线间距为 B，来自远处的电波从偏离天顶 30° 的方向入射。青线表示波面到达 A 时的位置。B 天线多等的时间是金线路程 <code>B sin 30°</code> 除以光速。垂直视线的投影 <code>B⊥ = B cos 30°</code> 决定条纹间距。波面已慢放，天体、天线和波面间隔为示意，双源在天空中的间隔已夸大。</p>
-    <p>沿投影方向，天体偏移一个小角度 δθ（弧度），两路的路程差约改变 <code>B⊥ δθ</code>。改变一个波长 λ，条纹就走过一个周期。因此一个周期对应 <code>λ/B⊥</code> 弧度。波长固定时，拉长投影基线，同样微小的角度变化就能带来更大的相位变化。单个周期会重复，仍需组合多种长度和方向才能定位两个亮峰。</p>
-    <h3>从一对电压到一幅图</h3>
-    <p>115–460 GHz 是教学模拟的连续调频范围，每次只模拟一个窄频段。为单独比较角分辨率，所有频率都使用同一个东西排列的 DS-07 双高斯模型，固定亮度、形状、显示视场和权重。真实天体的辐射随频率变化，实际观测还受接收机频段、大气和灵敏度限制。主线课题的频率和方向独立于本实验。</p>
-    <p>A 先到，所以暂存 A。波形面板从左向右是时间，每个模拟样本间隔 0.25 微秒。前两行显示复基带电压的实部，第三行显示逐点复共轭乘积的实部。对 48 个复乘积求平均，得到可见度 <code>V = ⟨B × A*⟩</code>，星号表示复共轭。对齐的是相位中心的到达时刻，扩展源的两路波形可以不同。</p>
-    <p>为使对照可重复，按天空模型的理论可见度构造两段相关的复电压，让完整窗口的平均值恰好等于理论值。动画演示对齐和逐点累加，未模拟真实接收机、延时滤波器或校准误差。条纹带独立拉伸以突出间距，成图时保留复可见度的实际相对振幅和相位。</p>
-    <p>屏幕上的天线对给出最长的东西向投影。拖动 B 时，另外 255 条不同长度和方向的模拟投影基线同比缩放。调频时天线位置不变，按新波长重新计算全部可见度。采样向中心加密，等权叠加后得到未经 CLEAN 的脏图。展示中央 1.04″ 视场和东西向中心剖面。</p>
-    <p>用波长除以最长投影基线，就能估算角分辨率 <code>θ ≈ λ / B<sub>⊥,max</sub></code>（弧度）。游戏用点源响应东西向的半高全宽度量合成波束，数值还取决于采样和权重。在最低频率和最短基线下，波束比显示的视场还宽。剖面只统计正的局部亮峰，谷深以较弱峰为参照，旁瓣可能让谷底略低于零。短基线仍然是保留弥漫结构所必需的。</p>
-    <p class="links"><a href="https://www.cv.nrao.edu/~sransom/web/Ch3.html">NRAO · 几何时延和互相关</a> <a href="https://www.aoc.nrao.edu/events/synthesis/2012/lectures/SISS-13-Intro.pdf#page=29">NRAO · 投影基线和条纹间距</a></p>
+    <h2 data-en="Baseline Lab · Why does a higher frequency reveal finer detail?">基线实验 · 为什么提高频率也能看得更细？</h2>
+    <p data-zh-only>打开「基线实验」，保留起始的 1.80 km 间距。依次点 115、230、460 GHz，看条纹变密，再看亮度剖面从一座峰变成两座峰。两个亮峰的实际间隔始终是 0.24″。滑块也可以用方向键调整。暂停后点各步骤查看结果，返回游戏可继续本局。</p>
+    <p data-en-only hidden>Leave the antennas 1.80 km apart. Try 115, 230 and 460 GHz in turn. Watch the fringes get closer together. In the brightness profile, one broad peak becomes two distinct peaks, even though the sources stay 0.24 arcseconds (0.24″) apart. Use the arrow keys to fine-tune the sliders. Pause to inspect any step, then return to your game without losing progress.</p>
+    <p data-zh-only>真空中，波长 <code>λ = c/ν</code>，其中 c 是光速，ν 是观测频率。把频率从 115 GHz 加倍到 230 GHz，波长从约 2.61 mm 缩短到 1.30 mm。相同的路程差能容纳两倍的波长数，条纹间距减半。电波传播速度不变，两面天线的到达时差也不变。</p>
+    <p data-en-only hidden>In a vacuum, the wavelength is <code>λ = c/ν</code>, where c is the speed of light and ν is the observing frequency. Double the frequency from 115 to 230 GHz and the wavelength drops from about 2.61 to 1.30 mm. Twice as many wavelengths fit into the same extra path, so the fringes are half as far apart. The wave travels at the same speed and the delay between the antennas stays the same.</p>
+    <p data-zh-only><strong>再试一个对照。</strong>先选 1.80 km、460 GHz，再选长基线 3.60 km、230 GHz。天线间距和波长一起加倍，投影基线包含的波长数相同。这两组的条纹、合成图和角分辨率相同，但第二组的几何时延加倍。</p>
+    <p data-en-only hidden><strong>Try a second comparison.</strong> Set 1.80 km and 460 GHz, then switch to 3.60 km and 230 GHz. Both the antenna spacing and the wavelength double. The same number of wavelengths fits along the projected baseline, so the fringes, image and angular resolution match. The geometric delay doubles. Can you see why?</p>
+    <h3 data-en="One baseline, two projections">同一条基线，有两个不同的投影</h3>
+    <p data-zh-only>令天线间距为 B，来自远处的电波从偏离天顶 30° 的方向入射。青线表示波面到达 A 时的位置。B 天线多等的时间是金线路程 <code>B sin 30°</code> 除以光速。垂直视线的投影 <code>B⊥ = B cos 30°</code> 决定条纹间距。波面已慢放，天体、天线和波面间隔为示意，双源在天空中的间隔已夸大。</p>
+    <p data-en-only hidden>The line joining the antennas is the baseline. Call its length B. Here the radio waves arrive from 30° away from straight overhead. The cyan line marks the wavefront when it reaches antenna A. The extra distance to antenna B, shown in gold, is <code>B sin 30°</code>. Divide by the speed of light to find the delay. The part of the baseline perpendicular to the line of sight, <code>B⊥ = B cos 30°</code>, sets the fringe spacing. The animation slows the wavefronts and exaggerates the separation of the two sources. Distances on screen are schematic.</p>
+    <p data-zh-only>沿投影方向，天体偏移一个小角度 δθ（弧度），两路的路程差约改变 <code>B⊥ δθ</code>。改变一个波长 λ，条纹就走过一个周期。因此一个周期对应 <code>λ/B⊥</code> 弧度。波长固定时，拉长投影基线，同样微小的角度变化就能带来更大的相位变化。单个周期会重复，仍需组合多种长度和方向才能定位两个亮峰。</p>
+    <p data-en-only hidden>Move a source through a small angle δθ in radians along that projected baseline. The path difference changes by about <code>B⊥ δθ</code>. One wavelength of change takes us through a full fringe cycle, so the angular spacing is <code>λ/B⊥</code> radians. A longer projected baseline makes the phase more sensitive to small changes in angle. Because fringes repeat, it still takes several baseline lengths and directions to locate the two peaks.</p>
+    <h3 data-en="From voltage traces to an image">从一对电压到一幅图</h3>
+    <p data-zh-only>115–460 GHz 是教学模拟的连续调频范围，每次只模拟一个窄频段。为单独比较角分辨率，所有频率都使用同一个东西排列的 DS-07 双高斯模型，固定亮度、形状、显示视场和权重。真实天体的辐射随频率变化，实际观测还受接收机频段、大气和灵敏度限制。主线课题的频率和方向独立于本实验。</p>
+    <p data-en-only hidden>The lab lets you tune from 115 to 460 GHz, simulating one narrow band at a time. We keep the same east–west pair of Gaussian sources (DS-07), brightness, shapes, field of view and weights to isolate the effect on resolution. Real sources change with frequency, and receivers, weather and sensitivity limit what we can observe. The lab runs independently of the frequency and orientation in your project.</p>
+    <p data-zh-only>A 先到，所以暂存 A。波形面板从左向右是时间，每个模拟样本间隔 0.25 微秒。前两行显示复基带电压的实部，第三行显示逐点复共轭乘积的实部。对 48 个复乘积求平均，得到可见度 <code>V = ⟨B × A*⟩</code>，星号表示复共轭。对齐的是相位中心的到达时刻，扩展源的两路波形可以不同。</p>
+    <p data-en-only hidden>A receives the wave first, so we delay its signal. Read the traces from left to right, with 0.25 microseconds between samples. The first two rows show the real parts of the complex baseband voltages. The third shows the real part of each product B × A*, where * denotes complex conjugation. Average all 48 complex products to get the <strong>visibility</strong> <code>V = ⟨B × A*⟩</code>. The delay aligns signals from one reference direction, the phase center. An extended source can still give different traces at A and B.</p>
+    <p data-zh-only>为使对照可重复，按天空模型的理论可见度构造两段相关的复电压，让完整窗口的平均值恰好等于理论值。动画演示对齐和逐点累加，未模拟真实接收机、延时滤波器或校准误差。条纹带独立拉伸以突出间距，成图时保留复可见度的实际相对振幅和相位。</p>
+    <p data-en-only hidden>For a repeatable comparison, we construct two correlated voltage sequences whose average conjugate product exactly matches the model visibility over the full interval. The animation shows alignment and accumulation. It leaves out receiver electronics, delay filters and calibration errors. The fringe strip has its own contrast scale so you can see the spacing. The image calculation keeps the relative amplitudes and phases of all the visibilities.</p>
+    <p data-zh-only>屏幕上的天线对给出最长的东西向投影。拖动 B 时，另外 255 条不同长度和方向的模拟投影基线同比缩放。调频时天线位置不变，按新波长重新计算全部可见度。采样向中心加密，等权叠加后得到未经 CLEAN 的脏图。展示中央 1.04″ 视场和东西向中心剖面。</p>
+    <p data-en-only hidden>The visible pair gives the longest east–west projection. Dragging B also scales 255 other simulated baselines with different lengths and directions. Tuning the frequency leaves the antennas in place and recalculates every visibility at the new wavelength. Samples cluster toward the center of the coverage plot. Giving them equal weight produces a <strong>dirty image</strong>, the map before CLEAN. The display shows the central 1.04″ and an east–west profile through the middle.</p>
+    <p data-zh-only>用波长除以最长投影基线，就能估算角分辨率 <code>θ ≈ λ / B<sub>⊥,max</sub></code>（弧度）。游戏用点源响应东西向的半高全宽度量合成波束，数值还取决于采样和权重。在最低频率和最短基线下，波束比显示的视场还宽。剖面只统计正的局部亮峰，谷深以较弱峰为参照，旁瓣可能让谷底略低于零。短基线仍然是保留弥漫结构所必需的。</p>
+    <p data-en-only hidden>A useful estimate of angular resolution is <code>θ ≈ λ / B<sub>⊥,max</sub></code> in radians. To measure the actual beam in the lab, we take the east–west width of a point source at half its peak brightness. This <strong>full width at half maximum</strong> (FWHM) also depends on sampling and weighting. At the lowest frequency and shortest spacing, the beam is wider than the display. We count positive local peaks only and measure the dip relative to the weaker peak. Sidelobes can push the dip just below zero. Short baselines still matter for detecting extended emission.</p>
+    <p class="links"><a data-en="NRAO · Geometric delay and cross-correlation" href="https://www.cv.nrao.edu/~sransom/web/Ch3.html">NRAO · 几何时延和互相关</a> <a data-en="NRAO · Projected baselines and fringe spacing" href="https://www.aoc.nrao.edu/events/synthesis/2012/lectures/SISS-13-Intro.pdf#page=29">NRAO · 投影基线和条纹间距</a></p>
   </section>
   <section>
-    <h2>从申请到交付，三座台站怎样工作？</h2>
-    <p>科学申请需要说明想验证什么、为什么需要这个频段和角分辨率，以及要积累多久才能达到所需灵敏度。获时后还要把目标、校准源和接收机设置编成观测块。值班人员按阵列状态、天气和目标可见性排程。本局让你同时体验申请人和台站值班员两个角色，省去真实评审和等待。</p>
-    <h3>ALMA · 智利查南托高原</h3>
-    <p>在约 230 GHz，波长约 1.3 mm。游戏用这个波段看两团尘埃辐射。ALMA 的 12 米主阵设计为 50 面，另有紧凑阵列。实际可用天线数会变化。申请人通常提出角分辨率和要保留的最大结构，由台站匹配构型。游戏选 0.5 和 3.6 km 两个最长基线示例，使用近似布阵。</p>
-    <p>主阵相关器比较天线对的信号。多数项目由基于 CASA 的流水线校准和成像，经过质量检查后交付。交付包里的图像、日志、校准表与可直接操作的校准后可见度是不同产品。</p>
-    <p class="links"><a href="https://almascience.nrao.edu/about-alma/alma-basics">阵列概况</a> <a href="https://almascience.nrao.edu/proposing/proposers-guide">申请指南与构型表</a> <a href="https://almascience.nrao.edu/proposing/learn-more">角尺度与扩展源</a> <a href="https://www.almaobservatory.org/en/about-alma/how-alma-works/technologies/the-alma-main-array-correlator/">主阵相关器</a> <a href="https://almascience.nrao.edu/processing/science-pipeline">QA2 与成像流水线</a></p>
-    <h3>VLA · 美国新墨西哥州</h3>
-    <p>27 面直径 25 米的天线沿 Y 形铁路分布。在 L 波段的同一频率下，从 D 阵换到 B 阵，最远间距从 1.03 km 增至 11.1 km，最近间距也从 35 m 增至 210 m。你可以分开更近的射电亮结，却可能漏掉连成一片的微光。现实中的搬迁按构型日程进行。</p>
-    <p>观测块在 OPT 中准备，经检查进入队列。带通校准修正各频道的响应，已知流量的参考源给出亮度标尺，增益源帮助跟踪振幅与相位。VLA 的 CASA 流水线还会自动标记部分坏数据。</p>
-    <p class="links"><a href="https://public.nrao.edu/wp-content/uploads/2024/09/VLA-Walking-Tour-Brochure_MAR_2024.pdf">NRAO 台站导览</a> <a href="https://science.nrao.edu/facilities/vla/docs/manuals/oss2024B/performance/resolution">基线与角尺度表</a> <a href="https://science.nrao.edu/facilities/vla/docs/manuals/opt-manual/observation-preparation-tool">观测块与排程</a> <a href="https://science.nrao.edu/facilities/vla/docs/manuals/obsguide/topical-guides">校准源选择</a> <a href="https://science.nrao.edu/facilities/vla/data-processing/pipeline">标记与校准流水线</a></p>
-    <h3>MeerKAT · 南非卡鲁地区</h3>
-    <p>64 面标称口径 13.5 米的偏置式天线，中心密集，外围稀疏。技术规格给出的间距约 29 m 至 7.7 km。游戏里选「只用核心区」表示分析时选用核心天线，长度取约 1 km，并不移动天线。可让它和 VLA 在 1.4 GHz 观察同一个模型。</p>
-    <p>数字化信号通过光纤送往处理系统。FX 型相关器先将信号分频，再逐对做互相关。SDP 流水线处理干扰标记、时延、带通和复增益，符合条件的观测还可自动成像。天文学家仍需检查数据与报告。</p>
-    <p class="links"><a href="https://www.sarao.ac.za/science/meerkat/about-meerkat/">SARAO 阵列与光纤</a> <a href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/277315585/MeerKAT%2Bspecifications">技术指标与相关器</a> <a href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/292356390/Observation%2BPlanning%2BTool">观测计划工具</a> <a href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/292257835/Calibration%2Bstrategies">校准策略</a> <a href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/338723406/SDP%2Bpipelines%2Boverview">SDP 数据处理</a></p>
+    <h2 data-en="How do observatories turn a proposal into data?">从申请到交付，三座台站怎样工作？</h2>
+    <p data-zh-only>科学申请需要说明想验证什么、为什么需要这个频段和角分辨率，以及要积累多久才能达到所需灵敏度。获时后还要把目标、校准源和接收机设置编成观测块。值班人员按阵列状态、天气和目标可见性排程。本局让你同时体验申请人和台站值班员两个角色，省去真实评审和等待。</p>
+    <p data-en-only hidden>A proposal explains what you want to test, which frequency and angular resolution you need, and how much time will give you enough sensitivity. Once you get telescope time, you specify the target, calibrators and receiver settings in observing blocks. Operators schedule them around the array configuration, weather and when the target is visible. You play both roles here and skip the wait for review and scheduling.</p>
+    <h3 data-en="ALMA · Chajnantor Plateau, Chile">ALMA · 智利查南托高原</h3>
+    <p data-zh-only>在约 230 GHz，波长约 1.3 mm。游戏用这个波段看两团尘埃辐射。ALMA 的 12 米主阵设计为 50 面，另有紧凑阵列。实际可用天线数会变化。申请人通常提出角分辨率和要保留的最大结构，由台站匹配构型。游戏选 0.5 和 3.6 km 两个最长基线示例，使用近似布阵。</p>
+    <p data-en-only hidden>At 230 GHz the wavelength is about 1.3 mm. We use this band to map two concentrations of dust. ALMA’s main array was designed for fifty 12 m antennas, alongside a compact array. The number available varies. Astronomers normally request an angular resolution and specify the largest structure they need to recover. The observatory matches a configuration to those needs. Here we use approximate layouts with longest baselines of 0.5 and 3.6 km.</p>
+    <p data-zh-only>主阵相关器比较天线对的信号。多数项目由基于 CASA 的流水线校准和成像，经过质量检查后交付。交付包里的图像、日志、校准表与可直接操作的校准后可见度是不同产品。</p>
+    <p data-en-only hidden>The main array correlator compares signals from each pair. A pipeline based on CASA software calibrates and images most observations before quality checks and delivery. Images, processing logs and calibration tables serve different purposes. To remake an image, you need the calibrated visibilities themselves.</p>
+    <p class="links"><a data-en="Array overview" href="https://almascience.nrao.edu/about-alma/alma-basics">阵列概况</a> <a data-en="Proposer’s guide and configurations" href="https://almascience.nrao.edu/proposing/proposers-guide">申请指南与构型表</a> <a data-en="Angular scales and extended sources" href="https://almascience.nrao.edu/proposing/learn-more">角尺度与扩展源</a> <a data-en="Main array correlator" href="https://www.almaobservatory.org/en/about-alma/how-alma-works/technologies/the-alma-main-array-correlator/">主阵相关器</a> <a data-en="QA2 and the imaging pipeline" href="https://almascience.nrao.edu/processing/science-pipeline">QA2 与成像流水线</a></p>
+    <h3 data-en="VLA · New Mexico, USA">VLA · 美国新墨西哥州</h3>
+    <p data-zh-only>27 面直径 25 米的天线沿 Y 形铁路分布。在 L 波段的同一频率下，从 D 阵换到 B 阵，最远间距从 1.03 km 增至 11.1 km，最近间距也从 35 m 增至 210 m。你可以分开更近的射电亮结，却可能漏掉连成一片的微光。现实中的搬迁按构型日程进行。</p>
+    <p data-en-only hidden>Twenty-seven 25 m dishes move on Y-shaped tracks. At the same L-band frequency, switching from D to B configuration increases the longest baseline from 1.03 to 11.1 km and the shortest from 35 to 210 m. You can distinguish closer radio knots but may lose a broad glow. The real array moves on a published schedule.</p>
+    <p data-zh-only>观测块在 OPT 中准备，经检查进入队列。带通校准修正各频道的响应，已知流量的参考源给出亮度标尺，增益源帮助跟踪振幅与相位。VLA 的 CASA 流水线还会自动标记部分坏数据。</p>
+    <p data-en-only hidden>Observers prepare scheduling blocks in the Observation Preparation Tool (OPT). After checks, the blocks enter a queue. Bandpass calibration corrects the response across frequency channels. A source of known flux density sets the brightness scale. A gain calibrator tracks changes in amplitude and phase. The VLA’s CASA pipeline also flags some bad data automatically.</p>
+    <p class="links"><a data-en="NRAO site tour" href="https://public.nrao.edu/wp-content/uploads/2024/09/VLA-Walking-Tour-Brochure_MAR_2024.pdf">NRAO 台站导览</a> <a data-en="Baseline and angular scale tables" href="https://science.nrao.edu/facilities/vla/docs/manuals/oss2024B/performance/resolution">基线与角尺度表</a> <a data-en="Scheduling blocks" href="https://science.nrao.edu/facilities/vla/docs/manuals/opt-manual/observation-preparation-tool">观测块与排程</a> <a data-en="Choosing calibrators" href="https://science.nrao.edu/facilities/vla/docs/manuals/obsguide/topical-guides">校准源选择</a> <a data-en="Flagging and calibration pipeline" href="https://science.nrao.edu/facilities/vla/data-processing/pipeline">标记与校准流水线</a></p>
+    <h3 data-en="MeerKAT · Karoo, South Africa">MeerKAT · 南非卡鲁地区</h3>
+    <p data-zh-only>64 面标称口径 13.5 米的偏置式天线，中心密集，外围稀疏。技术规格给出的间距约 29 m 至 7.7 km。游戏里选「只用核心区」表示分析时选用核心天线，长度取约 1 km，并不移动天线。可让它和 VLA 在 1.4 GHz 观察同一个模型。</p>
+    <p data-en-only hidden>MeerKAT has 64 offset dishes with an effective diameter of 13.5 m, a dense core and more widely spaced outer antennas. Baselines span roughly 29 m to 7.7 km. In “Core only” mode we select a subset with baselines up to about 1 km. The antennas stay in place. Compare MeerKAT and the VLA on the same simulated sky at 1.4 GHz.</p>
+    <p data-zh-only>数字化信号通过光纤送往处理系统。FX 型相关器先将信号分频，再逐对做互相关。SDP 流水线处理干扰标记、时延、带通和复增益，符合条件的观测还可自动成像。天文学家仍需检查数据与报告。</p>
+    <p data-en-only hidden>Optical fibers carry digitized signals to the processing system. An FX correlator first splits the signals into frequency channels, then cross-correlates antenna pairs. The Science Data Processor (SDP) pipelines flag interference and correct delays, bandpass and complex gains. Some observations also qualify for automatic imaging. Astronomers still inspect the data and reports.</p>
+    <p class="links"><a data-en="SARAO · Array and fiber links" href="https://www.sarao.ac.za/science/meerkat/about-meerkat/">SARAO 阵列与光纤</a> <a data-en="Specifications and correlator" href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/277315585/MeerKAT%2Bspecifications">技术指标与相关器</a> <a data-en="Observation Planning Tool" href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/292356390/Observation%2BPlanning%2BTool">观测计划工具</a> <a data-en="Calibration strategies" href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/292257835/Calibration%2Bstrategies">校准策略</a> <a data-en="SDP pipelines" href="https://skaafrica.atlassian.net/wiki/spaces/ESDKB/pages/338723406/SDP%2Bpipelines%2Boverview">SDP 数据处理</a></p>
   </section>
   <section>
-    <h2>把几千米间隔变成角分辨率</h2>
-    <h3>一、为什么要补偿时延？</h3>
-    <p>波面斜着到达时，先到的那路要等一下。几何时延等于两天线沿视线方向的路程差除以光速。游戏将它四舍五入到最近的滑块刻度。屏幕上的两条曲线演示同一段随机电压的延迟副本。真实系统还要精细跟踪相位，射电信号往往淹没在接收机噪声中。</p>
-    <h3>二、为什么几十面天线能提供上千份线索？</h3>
-    <p>每对天线形成一条基线。N 面天线有 <code>N(N−1)/2</code> 个不同的互相关对。只考虑一个频道和一种极化时，比较一对天线的复电压，将一路乘以另一路的复共轭并在时间上平均，就得到一个复可见度。它的振幅反映这组条纹的贡献，相位决定条纹偏移。</p>
-    <p>小视场近似下，天空亮度与可见度互为傅里叶变换。以波长为单位，将基线投影到垂直视线的平面，得到 <code>(u, v)</code>。1 kλ 表示一千个波长。地球自转使投影改变，同一天线对在不同时角 H 画出一段轨迹。实值天空还给出中心对称的共轭点，它们不算额外独立观测。</p>
-    <h3>三、为什么越长未必越好？</h3>
-    <p>本局以 <code>λ/B最长</code> 粗估能分辨的角尺度，以 <code>0.6 λ/B最短</code> 粗估最大可恢复尺度。两者都先得弧度，再乘约 206265 换成角秒。实际分辨率还取决于方向、采样与权重，台站计算最大可恢复尺度也可能采用基线分布的分位数。单面天线的视场、合成波束和最大可恢复尺度各有不同含义。</p>
-    <h3>四、为什么出现假亮点？</h3>
-    <p>望远镜只测得一部分条纹。把这些条纹按复可见度叠加，得到脏图。把同样的采样用于一个理想点源，就得到脏波束。它外围的旁瓣会在亮源周围留下假影。CLEAN 每次减去亮峰处的一小份脏波束，把积累的点分量用平滑波束恢复，最后加回残差。它无法保证找回缺少的短基线信息。</p>
-    <p class="links"><a href="https://www.almaobservatory.org/en/about-alma/how-alma-works/technologies/interferometry/">ALMA 干涉测量</a> <a href="https://science.nrao.edu/opportunities/courses/era/lecture-summaries#page=25">NRAO 地球自转综合</a> <a href="https://casadocs.readthedocs.io/en/v6.4.4/notebooks/synthesis_imaging.html">CASA 综合成像与恢复</a></p>
+    <h2 data-en="How do kilometers on the ground translate into detail on the sky?">把几千米间隔变成角分辨率</h2>
+    <h3 data-en="1. Why compensate for delay?">一、为什么要补偿时延？</h3>
+    <p data-zh-only>波面斜着到达时，先到的那路要等一下。几何时延等于两天线沿视线方向的路程差除以光速。游戏将它四舍五入到最近的滑块刻度。屏幕上的两条曲线演示同一段随机电压的延迟副本。真实系统还要精细跟踪相位，射电信号往往淹没在接收机噪声中。</p>
+    <p data-en-only hidden>When a wavefront arrives at an angle, it reaches one antenna first. Divide the extra path along the line of sight by the speed of light to get the geometric delay. The game rounds it to the nearest slider step. The two traces show delayed copies of a random voltage signal. Real instruments must also track phase precisely, and receiver noise often overwhelms the astronomical signal in each trace.</p>
+    <h3 data-en="2. How can dozens of antennas give thousands of measurements?">二、为什么几十面天线能提供上千份线索？</h3>
+    <p data-zh-only>每对天线形成一条基线。N 面天线有 <code>N(N−1)/2</code> 个不同的互相关对。只考虑一个频道和一种极化时，比较一对天线的复电压，将一路乘以另一路的复共轭并在时间上平均，就得到一个复可见度。它的振幅反映这组条纹的贡献，相位决定条纹偏移。</p>
+    <p data-en-only hidden>Every pair forms a baseline. With N antennas, there are <code>N(N−1)/2</code> distinct pairs. For example, 64 antennas give 2,016 pairs. In a single channel and polarization, multiply one complex voltage by the conjugate of the other and average over time. That gives one complex visibility. Its amplitude controls how strongly a fringe pattern contributes to the map. Its phase shifts the pattern.</p>
+    <p data-zh-only>小视场近似下，天空亮度与可见度互为傅里叶变换。以波长为单位，将基线投影到垂直视线的平面，得到 <code>(u, v)</code>。1 kλ 表示一千个波长。地球自转使投影改变，同一天线对在不同时角 H 画出一段轨迹。实值天空还给出中心对称的共轭点，它们不算额外独立观测。</p>
+    <p data-en-only hidden>For a small field, the visibilities are samples of the Fourier transform of sky brightness. Project a baseline onto the plane perpendicular to the line of sight and express its components in wavelengths to get <code>(u, v)</code>. One kλ means 1,000 wavelengths. As Earth turns, the projection changes and each pair traces a track with hour angle H. Real-valued sky brightness implies a mirror point with the complex conjugate visibility. That point adds no independent measurement.</p>
+    <h3 data-en="3. Why keep short baselines?">三、为什么越长未必越好？</h3>
+    <p data-zh-only>本局以 <code>λ/B最长</code> 粗估能分辨的角尺度，以 <code>0.6 λ/B最短</code> 粗估最大可恢复尺度。两者都先得弧度，再乘约 206265 换成角秒。实际分辨率还取决于方向、采样与权重，台站计算最大可恢复尺度也可能采用基线分布的分位数。单面天线的视场、合成波束和最大可恢复尺度各有不同含义。</p>
+    <p data-en-only hidden>Use <code>λ/B<sub>max</sub></code> to estimate the angular resolution and <code>0.6 λ/B<sub>min</sub></code> to estimate the maximum recoverable scale. Multiply the result in radians by about 206,265 for arcseconds. Longer baselines reveal finer detail, while short baselines pick up large structures. Direction, sampling and weighting all matter. Observatories may use a percentile of the baseline distribution to estimate the largest scale. A single dish’s field of view, the synthesized beam width and the maximum recoverable scale describe three different limits.</p>
+    <h3 data-en="4. Why do extra bright spots appear?">四、为什么出现假亮点？</h3>
+    <p data-zh-only>望远镜只测得一部分条纹。把这些条纹按复可见度叠加，得到脏图。把同样的采样用于一个理想点源，就得到脏波束。它外围的旁瓣会在亮源周围留下假影。CLEAN 每次减去亮峰处的一小份脏波束，把积累的点分量用平滑波束恢复，最后加回残差。它无法保证找回缺少的短基线信息。</p>
+    <p data-en-only hidden>An array samples only some fringe patterns. Adding them with their measured amplitudes and phases gives the <strong>dirty image</strong>. Apply the same sampling to a single ideal point and you get the <strong>dirty beam</strong>. Its secondary peaks, called sidelobes, leave artifacts around bright sources. CLEAN subtracts a fraction of this beam at each successive bright peak, smooths the accumulated point components with a restoring beam, then adds the residuals back. Even after CLEAN, missing short baselines can leave gaps in what we know about extended emission.</p>
+    <p class="links"><a data-en="ALMA · Interferometry" href="https://www.almaobservatory.org/en/about-alma/how-alma-works/technologies/interferometry/">ALMA 干涉测量</a> <a data-en="NRAO · Earth-rotation synthesis" href="https://science.nrao.edu/opportunities/courses/era/lecture-summaries#page=25">NRAO 地球自转综合</a> <a data-en="CASA · Synthesis imaging and restoration" href="https://casadocs.readthedocs.io/en/v6.4.4/notebooks/synthesis_imaging.html">CASA 综合成像与恢复</a></p>
   </section>
   <section>
-    <h2>这局模拟了什么？</h2>
-    <p>三个课题是独立的连续谱亮度模型。DS-07 是间距 0.24″ 的两个高斯亮峰，RJ-12 是中央核和两侧各距 18″ 的亮结，HL-31 是半高全宽 160″ × 52″ 的椭圆高斯源。方向随机抽取，位置角从北向东量，按 180° 周期比较。允许偏差 15° 是游戏规则。恢复图的形态不能单独证实双星、喷流或某种物理成因。</p>
-    <p>每座台站用 12 面代表天线的虚拟平面布局。每次 20 分钟取三个时刻。按纬度、赤纬和时角投影后，直接计算高斯模型的复可见度，并加入模拟增益、噪声和一段异常。波形关单独演示两路信号的时延，不会生成真实观测文件。CAL 用理想点源求一组固定复增益，省略多频带通求解、时变天气和真实干扰诊断。</p>
-    <p>在 96 × 96 网格上直接逆变换，超出网格可表示空间频率的样本不参加成图。自然权重让保留样本同权，均匀权重按网格密度倒数加权。CLEAN 在中央区域寻找正峰，增益 0.17，最多 60 步或峰值降到最初的 2.5% 时停止。以东西和南北截面的半高全宽近似恢复波束，忽略旋转与残差面积修正。</p>
-    <p>北上东左。振幅和亮度均为相对量，正值按 0.72 次幂拉伸，负值单独着色。快速图和换阵对照各自归一化，成图室的脏图、残差和恢复图共用脏图峰值。请勿据颜色比较绝对流量。没有主波束、宽场、偏振、绝对测光或真实噪声预算，不能拿来代替台站灵敏度计算器。</p>
-    <h3>制作与致谢</h3>
-    <p>Astro Games · 星阵合鸣。感谢 ALMA、NRAO、SARAO 和 CASA 团队公开技术资料。台站名称仅用于教学说明，相关机构未参与制作或背书。</p>
-    <p>像素场景、封面、课题图标、阿波、阵列示意图、字标、合成提示音和游戏代码均为本作原创。正文调用设备系统字体。游戏未分发外部观测数据、照片、台站标志、第三方字体或软件包。离线可读，访问原站链接需要联网。</p>
+    <h2 data-en="What does the game simulate?">这局模拟了什么？</h2>
+    <p data-zh-only>三个课题是独立的连续谱亮度模型。DS-07 是间距 0.24″ 的两个高斯亮峰，RJ-12 是中央核和两侧各距 18″ 的亮结，HL-31 是半高全宽 160″ × 52″ 的椭圆高斯源。方向随机抽取，位置角从北向东量，按 180° 周期比较。允许偏差 15° 是游戏规则。恢复图的形态不能单独证实双星、喷流或某种物理成因。</p>
+    <p data-en-only hidden>Each project has its own continuum sky model. DS-07 contains two Gaussian peaks 0.24″ apart. RJ-12 has a core and two knots, each 18″ from the core. HL-31 is an elliptical Gaussian with a full width at half maximum of 160″ × 52″. The orientation is random. We measure <strong>position angle</strong> east of north and treat axes 180° apart as identical. The 15° tolerance is a game rule. An image alone cannot confirm a binary system, a jet or any specific origin.</p>
+    <p data-zh-only>每座台站用 12 面代表天线的虚拟平面布局。每次 20 分钟取三个时刻。按纬度、赤纬和时角投影后，直接计算高斯模型的复可见度，并加入模拟增益、噪声和一段异常。波形关单独演示两路信号的时延，不会生成真实观测文件。CAL 用理想点源求一组固定复增益，省略多频带通求解、时变天气和真实干扰诊断。</p>
+    <p data-en-only hidden>Each observatory has a fictional flat layout with 12 representative antennas. We sample each 20-minute scan at three times. Site latitude, source declination and hour angle determine the projected baselines. We calculate complex visibilities directly from the Gaussian models, then add simulated gain errors, noise and one bad time bin. The voltage traces demonstrate delay separately. They do not generate the imaging data. CAL uses an ideal point source to solve for fixed complex gains. We omit frequency-dependent bandpass solutions, changing weather and real interference diagnosis.</p>
+    <p data-zh-only>在 96 × 96 网格上直接逆变换，超出网格可表示空间频率的样本不参加成图。自然权重让保留样本同权，均匀权重按网格密度倒数加权。CLEAN 在中央区域寻找正峰，增益 0.17，最多 60 步或峰值降到最初的 2.5% 时停止。以东西和南北截面的半高全宽近似恢复波束，忽略旋转与残差面积修正。</p>
+    <p data-en-only hidden>A direct inverse transform makes a 96 × 96 image. We exclude spatial frequencies beyond what the grid can represent. Natural weighting gives all remaining samples equal weight. Uniform weighting gives each sample a weight inversely proportional to its cell’s occupancy. CLEAN searches the central region for positive peaks, using a loop gain of 0.17. It stops after 60 steps or when the peak falls to 2.5% of its initial value. East–west and north–south half-maximum widths approximate the restoring beam. We omit beam rotation and residual area scaling.</p>
+    <p data-zh-only>北上东左。振幅和亮度均为相对量，正值按 0.72 次幂拉伸，负值单独着色。快速图和换阵对照各自归一化，成图室的脏图、残差和恢复图共用脏图峰值。请勿据颜色比较绝对流量。没有主波束、宽场、偏振、绝对测光或真实噪声预算，不能拿来代替台站灵敏度计算器。</p>
+    <p data-en-only hidden>North is up and east is left. Amplitudes and brightnesses are relative. Positive values use a power-law stretch with exponent 0.72. Negative values have their own color scale. Quick looks and comparison images each use their own peak. The dirty image, residual and restored image in the viewer share the dirty image peak. Avoid comparing absolute fluxes by color. The model omits the primary beam, wide-field effects, polarization, absolute photometry and a realistic noise budget. Use an observatory sensitivity calculator for real proposals.</p>
+    <h3 data-en="Credits">制作与致谢</h3>
+    <p data-zh-only>Astro Games · 星阵合鸣。感谢 ALMA、NRAO、SARAO 和 CASA 团队公开技术资料。台站名称仅用于教学说明，相关机构未参与制作或背书。</p>
+    <p data-en-only hidden>Astro Games · Star Array. Thanks to ALMA, NRAO, SARAO and the CASA team for publishing their technical resources. The observatory names are used for teaching. These institutions did not develop or endorse the game.</p>
+    <p data-zh-only>像素场景、封面、课题图标、阿波、阵列示意图、字标、合成提示音和游戏代码均为本作原创。正文调用设备系统字体。游戏未分发外部观测数据、照片、台站标志、第三方字体或软件包。离线可读，访问原站链接需要联网。</p>
+    <p data-en-only hidden>The pixel landscapes, cover, project icons, Bo, array diagrams, lettering, synthesized sounds and code are original work for this game. Text uses system fonts. The game distributes no external measurements, photographs, observatory logos, third-party fonts or software packages. You can read the guide offline. The original references below each topic require internet access.</p>
   </section>
-  <nav><a href="index.html">新开一局</a><a href="../index.html">返回游戏大厅</a></nav>
+  <nav><a href="index.html" data-en="New game">新开一局</a><a href="../index.html" data-en="Back to lobby">返回游戏大厅</a><button type="button" class="tool lang-toggle">EN</button></nav>
 </main>
 </body>
 </html>

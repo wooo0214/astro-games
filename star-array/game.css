@@ -357,3 +357,51 @@ h1[tabindex="-1"]:focus {outline:0}
   .hero p {max-width:100%;font-size:11.5px;letter-spacing:0}
   .title small {letter-spacing:0}
 }
+
+/* Bilingual controls stay within the active dialog for keyboard and touch users. */
+.tool.lang-toggle {font:700 14px/1.1 var(--mono);flex:none;color:var(--cyan)}
+.modal-head {display:flex;align-items:center;justify-content:space-between;gap:12px}
+:lang(en).brand small {display:none}
+html:lang(en) :is(.brand,.place,.primary,.prompt h1,.hero h1,.hero p,.project strong,.title small,h2) {letter-spacing:normal}
+html:lang(en) .title {flex-wrap:wrap}
+html:lang(en) .stat b {white-space:nowrap}
+html:lang(en) .picker .plain {min-width:fit-content}
+html:lang(en) .project .mono {white-space:nowrap}
+html:lang(en) .measure .act {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+html:lang(en) .measure .chip {padding-inline:3px}
+html:lang(en) #modal .act button {white-space:normal}
+@media(min-width:861px) and (max-width:1180px){
+  .top {flex-wrap:wrap;padding-block:12px}
+  #steps {order:3;flex:0 0 100%;justify-content:space-around}
+}
+@media(max-width:980px){
+  html:lang(en) .diagram {grid-template-columns:30% 1fr;gap:2%}
+  html:lang(en) .measure .act {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+  html:lang(en) #steps li {font-size:clamp(11px,3vw,12px)}
+  html:lang(en) .stamp .stat {text-align:left}
+  html:lang(en) .title small {max-width:none;text-align:left}
+}
+@media(max-width:465px){
+  .top .brand {gap:6px;letter-spacing:normal;font-size:16px}
+  .top .tools {gap:5px}
+  .top .tool {width:35px;height:36px}
+  .tool.lang-toggle {font-size:13px}
+}
+@media(max-width:432px){
+  .top .brand>div {display:none}
+  .top .tools {flex:1;justify-content:flex-end}
+  .top #openLab {margin-right:auto}
+  html:lang(en) .diagram {grid-template-columns:25% 1fr}
+  html:lang(en) .stat {line-height:1.35}
+  html:lang(en) .timeline small {font-size:11px}
+}
+html:lang(en) #steps li+li::before {width:clamp(7px,1vw,15px)}
+html:lang(en) #modal .choice {text-wrap:balance}
+@media(min-width:433px) and (max-width:520px){
+  .top .brand {font-size:15px;gap:6px;letter-spacing:normal}
+  .top .tools {gap:5px}
+  .top .tool {width:35px;height:36px}
+  #openLab svg {display:none}
+}

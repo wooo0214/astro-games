@@ -313,3 +313,50 @@ tbody tr:nth-child(odd) {background:#151f40}
   .dual h1 {font-size:24px}
   .dual .story p {font-size:13px}
 }
+
+/* Preserve the width of the instrument controls when English labels grow. */
+.icon.lang-toggle {font:750 14px/1 system-ui,sans-serif;flex:none}
+.dialogBar h2 {margin-right:auto}
+:root:lang(en) .brand small {display:none}
+:root:lang(en) :is(.brand,ol,h1,h2,#when,.gold,.dial,footer,#origin,.story p) {letter-spacing:normal}
+:root:lang(en) .brand {white-space:nowrap}
+:root:lang(en) .view:not(.dual) {height:auto;min-height:clamp(210px,29svh,355px)}
+:root:lang(en) .story {padding-block:14px 32px}
+:root:lang(en) .story p {line-height:1.5}
+:root:lang(en) .dual .story {padding-block:10px 29px}
+:root:lang(en) .dual h1 {font-size:clamp(26px,4.7vw,47px)}
+:root:lang(en) footer {gap:12px}
+:root:lang(en) footer a {flex:none}
+:root:lang(en) #check {font-size:17px}
+@media(max-width:800px) {
+  :root:lang(en) .dual h1 {font-size:30px}
+  :root:lang(en) #check {gap:8px;font-size:16px}
+}
+@media(max-width:700px) {
+  :root:lang(en) .view:not(.dual) {min-height:clamp(185px,26svh,247px)}
+  :root:lang(en) .dual h1 {font-size:25px}
+  :root:lang(en) .dual .story {padding-block:12px 25px}
+  :root:lang(en) .speech {line-height:1.4}
+  :root:lang(en) .tutor {display:grid;grid-template-columns:auto 1fr}
+  :root:lang(en) .speech {grid-area:1/2/3/3}
+  :root:lang(en) #clue {grid-row:span 2;justify-self:center}
+  :root:lang(en) #clue:has(~ .listen:not([hidden])) {grid-row:1}
+  :root:lang(en) .listen {margin:auto;min-height:36px}
+  :root:lang(en) #check {font-size:17px}
+}
+@media(max-width:370px) {
+  .brand {gap:6px;letter-spacing:0;font-size:16px}
+  .brand small {letter-spacing:.18em}
+  .top {gap:8px}
+  nav {gap:4px}
+  .top .icon {width:36px;height:38px}
+  :root:lang(en) h1 {font-size:26px}
+  :root:lang(en) .meter label {font-size:11px}
+  :root:lang(en) .actions {flex-direction:column;align-items:stretch}
+}
+@media(max-height:450px) and (min-width:500px){
+  :root:lang(en) .view:not(.dual) {min-height:165px}
+  :root:lang(en) .story {padding-block:9px 26px}
+  :root:lang(en) .dual #when {font-size:10px}
+  :root:lang(en) .dual h1 {font-size:24px}
+}

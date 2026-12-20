@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d28">
-  <meta name="description" content="Astro Games 天文小游戏大厅。在《巡星计划》中寻找引力透镜，在《星脉寻踪》中重温脉冲星的发现，在《静默山谷》中排查射电干扰，在《星阵合鸣》中体验射电干涉成像。">
-  <title>Astro Games · 游戏大厅</title>
+  <meta name="description" data-en-content="Play four astronomy games. Hunt for gravitational lenses, trace the first pulsar, track down radio interference and make a sky map with a telescope array." content="Astro Games 天文小游戏大厅。在《巡星计划》中寻找引力透镜，在《星脉寻踪》中重温脉冲星的发现，在《静默山谷》中排查射电干扰，在《星阵合鸣》中体验射电干涉成像。">
+  <title data-en="Astro Games · Game Lobby">Astro Games · 游戏大厅</title>
   <link rel="icon" href="lobby/pad.svg" type="image/svg+xml">
   <link rel="stylesheet" href="lobby/hall.css">
+  <script src="lobby/lang.js"></script>
   <script defer src="lobby/landscape.js"></script>
   <script defer src="lobby/hall.js"></script>
 </head>
@@ -18,16 +19,17 @@
     <i class="meteor"></i>
   </div>
   <header>
-    <div class="brand"><img src="lobby/pad.svg" alt="" width="43" height="32">游戏大厅</div>
+    <div class="brand"><img src="lobby/pad.svg" alt="" width="43" height="32"><span data-en="Game Lobby">游戏大厅</span></div>
     <div class="tools">
-      <button id="music" type="button" aria-label="大厅音乐" title="开启大厅音乐" aria-pressed="false">
+      <button type="button" class="lang-toggle">EN</button>
+      <button id="music" type="button" aria-label="大厅音乐" data-en-aria-label="Lobby music" title="开启大厅音乐" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M1 9h5V7h2V5h2V3h3v18h-3v-2H8v-2H6v-2H1z"/>
           <path class="mute" d="M15 8h2v2h2v2h-2v-2h-2zM21 8h2v2h-2v2h-2v-2h2zM17 12h4v2h-4zM15 14h2v2h-2zM21 14h2v2h-2z"/>
           <path class="audible" d="M15 8h2v2h2v4h-2v2h-2v-2h2v-4h-2zm4-4h2v3h2v10h-2v3h-2v-4h2V8h-2z"/>
         </svg>
       </button>
-      <button id="help" type="button" aria-label="游戏说明" title="游戏说明" aria-haspopup="dialog">
+      <button id="help" type="button" aria-label="游戏说明" data-en-aria-label="How to play" data-en-title="How to play" title="游戏说明" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10v2h3v7h-3v2h-3v3h-4v-5h3V9h3V6H8v3H4V4h3zm3 16h4v4h-4z"/></svg>
       </button>
     </div>
@@ -39,68 +41,68 @@
       <svg class="spark" viewBox="0 0 16 19" aria-hidden="true"><path d="M7 0h2v5h2v2h2v1h3v2h-3v1h-2v2H9v6H7v-6H5v-2H3v-1H0V8h3V7h2V5h2z"/></svg>
     </h1>
     <h2 lang="en"><span></span>SELECT GAME<span></span></h2>
-    <section class="library" aria-label="选择游戏">
+    <section class="library" aria-label="选择游戏" data-en-aria-label="Choose a game">
       <!-- 新游戏可复制整张 .game 卡片，更新链接、封面、文案和唯一的描述 ID。 -->
-      <a class="game" href="star-survey/index.html" aria-label="开始游戏，巡星计划" aria-describedby="quest">
+      <a class="game" href="star-survey/index.html" aria-label="开始游戏，巡星计划" data-en-aria-label="Play Orbital Quest" aria-describedby="quest">
         <div class="cartridge">
           <div class="cover">
-            <img src="star-survey/cover.png" width="320" height="232" alt="巡星一号空间望远镜飞过地球上空">
+            <img src="star-survey/cover.png" width="320" height="232" data-en-alt="The Quest 1 space telescope in orbit above Earth" alt="巡星一号空间望远镜飞过地球上空">
           </div>
           <div class="details">
-            <h3>巡星计划</h3>
-            <div class="english" lang="en">ORBITAL QUEST</div>
-            <p id="quest">组装并发射空间望远镜，<br>在真实星系影像中寻找引力透镜。</p>
+            <h3 data-en="Orbital Quest">巡星计划</h3>
+            <div class="english" lang="en" data-en="SPACE TELESCOPES">ORBITAL QUEST</div>
+            <p id="quest"><span data-zh-only>组装并发射空间望远镜，<br>在真实星系影像中寻找引力透镜。</span><span data-en-only hidden>Build and launch a telescope. Look for a gravitational lens in a real image of distant galaxies.</span></p>
             <span class="play">
               <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
-              开始游戏
+              <span data-en="Play">开始游戏</span>
             </span>
           </div>
         </div>
       </a>
-      <a class="game" href="first-pulse/index.html" aria-label="开始游戏，星脉寻踪" aria-describedby="pulse">
+      <a class="game" href="first-pulse/index.html" aria-label="开始游戏，星脉寻踪" data-en-aria-label="Play First Pulse" aria-describedby="pulse">
         <div class="cartridge">
           <div class="cover">
-            <img src="first-pulse/cover.png" width="320" height="232" alt="星空中的脉冲星发出两束光，地面架着成排的射电天线">
+            <img src="first-pulse/cover.png" width="320" height="232" data-en-alt="A pulsar shines two beams above rows of radio antennas" alt="星空中的脉冲星发出两束光，地面架着成排的射电天线">
           </div>
           <div class="details">
-            <h3>星脉寻踪</h3>
-            <div class="english" lang="en">FIRST PULSE</div>
-            <p id="pulse">翻开剑桥的射电记录，<br>从杂波中找出第一颗脉冲星。</p>
+            <h3 data-en="First Pulse">星脉寻踪</h3>
+            <div class="english" lang="en" data-en="PULSARS">FIRST PULSE</div>
+            <p id="pulse"><span data-zh-only>翻开剑桥的射电记录，<br>从杂波中找出第一颗脉冲星。</span><span data-en-only hidden>Search the Cambridge chart recordings for the faint, regular pulses that revealed the first pulsar.</span></p>
             <span class="play">
               <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
-              开始游戏
+              <span data-en="Play">开始游戏</span>
             </span>
           </div>
         </div>
       </a>
-      <a class="game" href="quiet-valley/index.html" aria-label="开始游戏，静默山谷" aria-describedby="valley">
+      <a class="game" href="quiet-valley/index.html" aria-label="开始游戏，静默山谷" data-en-aria-label="Play Quiet Valley" aria-describedby="valley">
         <div class="cartridge">
           <div class="cover">
-            <img src="quiet-valley/cover.png" width="320" height="232" alt="山谷里的射电望远镜，左侧有发出电波的通信塔，上空有卫星">
+            <img src="quiet-valley/cover.png" width="320" height="232" data-en-alt="A radio telescope in a valley, with a transmitter on the left and a satellite overhead" alt="山谷里的射电望远镜，左侧有发出电波的通信塔，上空有卫星">
           </div>
           <div class="details">
-            <h3>静默山谷</h3>
-            <div class="english" lang="en">QUIET VALLEY</div>
-            <p id="valley">开关山谷里的无线设备，<br>在 FAST 频段找出干扰氢线的信号。</p>
+            <h3 data-en="Quiet Valley">静默山谷</h3>
+            <div class="english" lang="en" data-en="RADIO INTERFERENCE">QUIET VALLEY</div>
+            <p id="valley"><span data-zh-only>开关山谷里的无线设备，<br>在 FAST 频段找出干扰氢线的信号。</span><span data-en-only hidden>Switch devices on and off to find the signals that drown out the 21 cm hydrogen line at FAST.</span></p>
             <span class="play">
               <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
-              开始游戏
+              <span data-en="Play">开始游戏</span>
             </span>
           </div>
         </div>
       </a>
-      <a class="game" href="star-array/index.html" aria-label="开始游戏，星阵合鸣" aria-describedby="array-game">
+      <a class="game" href="star-array/index.html" aria-label="开始游戏，星阵合鸣" data-en-aria-label="Play Star Array" aria-describedby="array-game">
         <div class="cartridge">
           <div class="cover">
-            <img src="star-array/cover.png" width="320" height="232" alt="夕阳映照高原上的射电天线群，银河横跨夜空">
+            <img src="star-array/cover.png" width="320" height="232" data-en-alt="Radio antennas on a high plateau at sunset beneath the Milky Way" alt="夕阳映照高原上的射电天线群，银河横跨夜空">
           </div>
           <div class="details">
-            <h3>星阵合鸣</h3>
-            <div class="english" lang="en">STAR ARRAY</div>
-            <p id="array-game">申请机时，调度射电阵列，<br>让多面天线的信号合成一张星图。</p>
+            <h3 data-en="Star Array">星阵合鸣</h3>
+            <div class="english" lang="en" data-en="INTERFEROMETRY">STAR ARRAY</div>
+            <p id="array-game"><span data-zh-only>申请机时，调度射电阵列，<br>让多面天线的信号合成一张星图。</span><span data-en-only hidden>Request observing time and combine signals from an array of radio antennas to map the sky.</span></p>
             <span class="play">
               <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0h3v2h3v2h3v2h3v1h2v2h-2v1H9v2H6v2H3v2H0z"/></svg>
-              开始游戏
+              <span data-en="Play">开始游戏</span>
             </span>
           </div>
         </div>
@@ -109,14 +111,25 @@
   </main>
   <dialog aria-labelledby="how">
     <form method="dialog">
-      <h2 id="how">游戏说明</h2>
+      <button class="lang-toggle" type="button">EN</button>
+      <h2 id="how" data-en="How to play">游戏说明</h2>
+      <div data-zh-only>
       <p>点击游戏封面或「开始游戏」进入。也可以用 <kbd>Tab</kbd> 选择游戏，再按 <kbd>Enter</kbd> 开始。</p>
       <p>在《巡星计划》中，点击领航员小巡切换提示。右上角的手册里还有一道光谱挑战。</p>
       <p>在《星脉寻踪》中，点纸带找毛刺，再拖动滑块测周期、对齐双频记录。点值班猫可以获得提示。</p>
       <p>在《静默山谷》中，点地图或设备开关模拟干扰。进入「真实频段」，把观测目标从银河系换到星系 C，看 GPS 信号如何影响 21 厘米线。</p>
       <p>在《星阵合鸣》中，选课题、申请机时、对齐电压波形，再从条纹合成星图。点机器人阿波查看提示。</p>
       <p>点击左上角的房子返回大厅。离开游戏后，本次任务进度不会保留。</p>
-      <button class="play" autofocus>知道了</button>
+      </div>
+      <div data-en-only hidden>
+        <p>Choose a cover or press Play. On a keyboard, use <kbd>Tab</kbd> to select a game and <kbd>Enter</kbd> to start.</p>
+        <p><b>Orbital Quest</b> · Tap Scout for another hint. Open the flight manual to try the DESI redshift challenge.</p>
+        <p><b>First Pulse</b> · Look for a patch of unusual spikes on the chart. Use the sliders to measure the pulse period and line up the two radio frequencies. Tap the cat for hints.</p>
+        <p><b>Quiet Valley</b> · Tap a device on the map or use its switch. In FAST L Band, change the target from the Milky Way to Galaxy C. How does GPS interference affect the 21 cm line?</p>
+        <p><b>Star Array</b> · Choose a project, request telescope time and align the voltage traces. Combine the interference fringes to make an image. Tap Bo for hints.</p>
+        <p>Use the house at the top left to return to the lobby. Leaving a game clears your progress.</p>
+      </div>
+      <button class="play" data-en="Got it" autofocus>知道了</button>
     </form>
   </dialog>
 </body>

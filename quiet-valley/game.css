@@ -32,7 +32,7 @@ header{height:clamp(70px,9svh,94px);gap:13px;position:relative}
 .key{padding:0 15px 3px;height:43px;color:#e5e9ff;font-size:15px}
 .icon{width:44px;padding:0 0 2px}
 .icon svg{width:21px;height:21px}
-#audio{margin-left:auto}
+header .lang-toggle{margin-left:auto}
 #audio[aria-pressed=false] .on,#audio[aria-pressed=true] .off{display:none}
 #audio[aria-pressed=true]{color:var(--gold)}
 .brand{padding-left:4px;text-align:center}
@@ -150,7 +150,7 @@ dialog h3{color:var(--gold);margin-top:14px;font-size:17px}
 dialog p{line-height:1.8;margin:10px 0;color:#dde2fa;font-size:15px}
 dialog .gold{margin-top:15px;width:100%}
 #exit{width:min(91%,390px)}
-#exit .row>*{flex:1;margin:7px 0 0}
+#exit .exit-actions>*{flex:1;margin:7px 0 0}
 @media(min-width:901px) and (max-height:800px){
   header{height:60px}.desk{margin-top:13px;gap:13px}.heading{height:49px}.desk .panel{padding:0 15px 12px}
   .legend{height:32px}.flowtitle{height:34px}.meters{margin-top:11px}
@@ -341,4 +341,114 @@ dialog .gold{margin-top:15px;width:100%}
 @media(min-width:550px) and (max-width:650px) and (max-height:510px){
   .modes button svg{display:none}
   .modes button{padding-inline:10px}
+}
+
+/* The language key shares the beveled controls and the existing keyboard focus ring. */
+button.lang-toggle{font-size:14px;font-weight:800;min-width:43px;padding-inline:8px;color:var(--mint)}
+:lang(en).brand h1{letter-spacing:.015em;font-size:clamp(21px,2.7svh,28px)}
+:lang(en).brand span{letter-spacing:.23em}
+:lang(en).modes button,:lang(en) h2{letter-spacing:.01em}
+:lang(en).modes button{padding-inline:13px}
+:lang(en) #groups button{font-size:13px}
+:lang(en) #groups sup{right:1px;font-size:10px}
+:lang(en) :is(.device,.candidate){white-space:normal;line-height:1.2;text-wrap:balance;padding-inline:2px;overflow-wrap:anywhere}
+:lang(en) .device{font-size:13px}
+:lang(en) .candidate small{line-height:1.3}
+:lang(en) #devices .device{min-height:77px}
+:lang(en) .guide{line-height:1.45}
+:lang(en) .meters{gap:7px}
+:lang(en) .about{flex:none}
+:lang(en) dialog a{white-space:normal}
+:lang(en) #trial.finish #candidates{line-height:1.8}
+:lang(en) #bandDevices em{font-size:10px;top:3px;right:2px}
+:lang(en) #bandDevices .device:has(em:not([hidden])) .sprite{transform:translateX(-20%)}
+:lang(en) #bandDevices small{font-size:clamp(10px,1vw,12px)}
+:lang(en) .bandLabel{line-height:1.5}
+:lang(en) #manual h2{font-size:18px}
+@media(min-width:901px) and (max-width:1160px){
+  #help span{display:none}#help{width:44px}
+  header{gap:9px}
+  :lang(en).modes button{padding-inline:8px;font-size:15px;gap:6px}
+}
+@media(min-width:681px) and (max-width:900px){
+  :lang(en).modes button{padding-inline:7px;gap:4px}
+  :lang(en).brand h1{font-size:19px}
+}
+@media(min-width:681px) and (max-width:794px){
+  header{gap:6px}
+  .modes button{padding-inline:8px}
+  .modes button svg{display:none}
+}
+@media(max-width:680px){
+  :lang(en).modes button{padding-inline:4px;font-size:13px;gap:3px}
+  :lang(en).brand h1{font-size:19px}
+  :lang(en) .device{font-size:12px}
+  :lang(en) #devices .device{min-height:67px}
+  :lang(en) .pin{letter-spacing:0;padding-inline:4px;gap:3px}
+  :lang(en) .pin:is([data-id="24"],[data-band="5"]){left:min(var(--mx),calc(100% - 55px))}
+  :lang(en) .bandLabel{font-size:12px;padding:4px 7px}
+  :lang(en) .bandLabel small{letter-spacing:0;font-size:10px}
+  :lang(en) .legend{gap:8px}
+  :lang(en) .meters{gap:4px}
+  :lang(en) .meters b{display:block}
+  :lang(en) .meters>span{display:flex;flex-direction:column;align-items:flex-start}
+  :lang(en) .meters>span:nth-child(2){align-items:flex-end}
+  :lang(en) #groups button{font-size:12px}
+  :lang(en) #groups sup{font-size:9px;right:0}
+  :lang(en) #tuning .seg button{padding-inline:4px}
+  :lang(en) #target{font-size:11px}
+  :lang(en) #manual h2{font-size:16px}
+}
+@media(max-width:440px){
+  :lang(en) #groups button{height:34px}
+  :lang(en) #groups sup{top:-3px}
+  :lang(en) .legend button,:lang(en) .legend .trace{gap:3px}
+  :lang(en) .legend{font-size:11px}
+  :lang(en) #readout{font-size:10px}
+  :lang(en) .candidate{font-size:13px}
+  :lang(en) .scale i{width:38px}
+  :lang(en) .seg button{padding-inline:6px}
+  :lang(en) .flowtitle{gap:7px}
+  :lang(en).modes button svg{display:none}
+  :lang(en) #bandDevices em{font-size:9px;padding-inline:2px}
+}
+@media(max-width:360px){
+  header{gap:6px}
+  button.lang-toggle{min-width:38px;padding-inline:4px}
+  :lang(en) .brand h1{font-size:17px}
+  :lang(en) .seg button{padding-inline:4px}
+  :lang(en) #target{font-size:10px}
+  :lang(en) #tuning .seg button{font-size:11px}
+  :lang(en) .legend{gap:5px}
+  :lang(en) .legend .trace::before,:lang(en) .legend button::before{width:9px}
+  :lang(en) .bandLabel small{font-size:9px}
+}
+@media(min-width:550px) and (max-width:900px) and (max-height:510px){
+  button.lang-toggle{min-width:36px;padding-inline:4px;font-size:13px}
+  :lang(en).brand h1{font-size:16px}
+  :lang(en).modes button{font-size:12px;padding-inline:5px}
+  :lang(en) #groups button{font-size:11px}
+  :lang(en) #groups sup{top:-3px}
+  :lang(en) .device{font-size:11px}
+  :lang(en) #devices .device{min-height:61px}
+  :lang(en) #bandDevices small{font-size:clamp(9px,1.5vw,11px)}
+  :lang(en) #bandDevices em{font-size:8px;padding-inline:2px}
+  :lang(en) .meters{gap:3px}
+  :lang(en) .meters b{display:block}
+  :lang(en) #target{font-size:10px}
+  :lang(en) .pin{letter-spacing:0}
+  :lang(en) .legend button,:lang(en) .legend .trace{gap:3px}
+}
+@media(min-width:550px) and (max-width:681px) and (max-height:510px){
+  .modes button svg{display:none}
+  .modes button{padding-inline:4px}
+  .brand span{display:none}
+  .brand h1{font-size:16px;letter-spacing:0}
+  :lang(en).brand h1{font-size:14px}
+  :lang(en).modes button{font-size:12px;padding-inline:4px}
+  :lang(en) #groups button{font-size:10px}
+  :lang(en) .controls h2 svg{display:none}
+  :lang(en) .device{font-size:10px;letter-spacing:-.02em}
+  :lang(en) .controls .heading{gap:3px}
+  :lang(en) #tuning .seg button{font-size:11px}
 }

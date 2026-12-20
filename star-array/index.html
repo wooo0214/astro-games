@@ -8,6 +8,8 @@
   <link rel="icon" href="cover.png">
   <link rel="stylesheet" href="game.css">
   <link rel="stylesheet" href="baseline.css">
+  <script src="../lobby/lang.js"></script>
+  <script defer src="en.js"></script>
   <script defer src="synth.js"></script>
   <script defer src="draw.js"></script>
   <script defer src="game.js"></script>
@@ -30,6 +32,7 @@
       <ol id="steps" aria-label="观测进度"></ol>
       <div class="tools">
         <button id="openLab" aria-haspopup="dialog" aria-controls="baseline"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 1h3v2h3v2h3v2h3v2h-3v2H8v2H5v2H2z"/></svg>基线实验</button>
+        <button type="button" class="tool lang-toggle">EN</button>
         <button class="tool" id="sound" aria-label="开启音效" title="开启音效" aria-pressed="false"><svg><use href="#speaker"/></svg></button>
         <button class="tool" id="booklet" aria-label="观测手册" title="观测手册"><svg><use href="#book"/></svg></button>
         <button class="tool" id="reset" aria-label="重新开始" title="重新开始"><svg><use href="#undo"/></svg></button>
@@ -47,13 +50,14 @@
       </div>
     </article>
     <footer><span>教学模拟 · 离开或刷新将丢失本局进度</span><a id="refs" href="sources.html" target="_blank" rel="noopener">原理与资料来源 ↗</a></footer>
-    <noscript>需要在浏览器中启用 JavaScript 才能观测。</noscript>
+    <noscript>需要在浏览器中启用 JavaScript 才能观测。 <span lang="en">Enable JavaScript to play.</span></noscript>
   </main>
   <dialog id="modal" aria-labelledby="modalTitle"></dialog>
   <dialog id="baseline" aria-labelledby="labTitle">
     <div class="lab-head">
       <canvas id="labIcon" width="36" height="30" aria-hidden="true"></canvas>
       <div><h2 id="labTitle">从电波到星图</h2><small>尘埃摇篮 · 固定双源模型 · 教学模拟</small></div>
+      <button type="button" class="tool lang-toggle">EN</button>
       <button id="labClose" class="flat" autofocus>返回游戏 <span aria-hidden="true">×</span></button>
     </div>
     <div class="lab-controls" role="group" aria-label="动画播放与分步查看">
@@ -61,7 +65,7 @@
       <button class="lab-step"><b>01</b> 电波到达</button>
       <button class="lab-step"><b>02</b> 时延补偿</button>
       <button class="lab-step"><b>03</b> 相关运算</button>
-      <button class="lab-step"><b>04</b> 合成星图</button>
+      <button class="lab-step"><b>04</b> <span data-en="Image">合成星图</span></button>
     </div>
     <p id="labGuide" role="status"></p>
     <div class="lab-grid">

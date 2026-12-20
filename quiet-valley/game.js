@@ -1,5 +1,6 @@
 'use strict';
 (() => {
+  const {t}=AstroLang;
   const {T,weak,devices,groups,observe,strongest}=Spectrum;
   let {N,clean,reference}=Spectrum;
   const $=id=>document.getElementById(id);
@@ -119,11 +120,11 @@
         c.fillStyle=color;c.textAlign='center';c.fillText(text,x,11);
         used.push([x-half,x+half]);
       }
-      tag(mhz,'H I '+mhz.toFixed(3)+' MHz'+(zoom?'  ·  线窗 ±0.50 MHz':''),gold,true);
-      if(restVisible)tag(FastBand.rest,'静止线',violet);
+      tag(mhz,'H I '+mhz.toFixed(3)+' MHz'+(zoom?t('  ·  线窗 ±0.50 MHz','  ·  ±0.50 MHz'):''),gold,true);
+      if(restVisible)tag(FastBand.rest,t('静止线','Rest'),violet);
       if(!zoom)for(const id of bandChosen){
         const s=FastBand.sources[id];
-        for(const f of s.marks)tag(f,s.name,'#ffb188');
+        for(const f of s.marks)tag(f,ValleyText.label(s.name),'#ffb188');
       }
     }
     c.restore();
@@ -162,12 +163,12 @@
     }
     curve(src);c.lineWidth=small?1.55:2;c.strokeStyle='#61f9dd';c.shadowColor='#44ecc488';c.shadowBlur=5;c.stroke();c.shadowBlur=0;
     if(fast)markers(c,left,right,top,bottom,true);
-    else{c.fillStyle='#ffdf88';c.textAlign='center';c.fillText('弱峰',X(weak),10)}
-    $('readout').textContent='相对功率';
+    else{c.fillStyle='#ffdf88';c.textAlign='center';c.fillText(t('弱峰','Weak line'),X(weak),10)}
+    $('readout').textContent=t('相对功率','Relative power');
     if(focusChannel!==null){
       const x=X(focusChannel),v=src[focusChannel];c.lineWidth=1;
       path(c,x,top,x,bottom,'#ffffffaa');c.fillStyle='#fff';c.fillRect(x-2,Y(v)-2,5,5);
-      const pos=fast?(current.lo+(focusChannel+.5)*(current.hi-current.lo)/N).toFixed(zoom?3:1)+' MHz':focusChannel+' 道';
+      const pos=fast?(current.lo+(focusChannel+.5)*(current.hi-current.lo)/N).toFixed(zoom?3:1)+' MHz':t(focusChannel+' 道','Ch. '+focusChannel);
       $('readout').textContent=pos+' · '+v.toFixed(2);
     }
     drawWater();
@@ -183,7 +184,7 @@
     }else for(let i=0;i<=N;i+=small?80:40){
       const x=X(Math.min(i,N-1));
       c.textAlign=i===0?'left':i===N?'right':'center';
-      c.fillText(i===N?'319':i===0?'道 0':String(i),x,bottom+11);
+      c.fillText(i===N?'319':i===0?t('道 0','Ch. 0'):String(i),x,bottom+11);
     }
     if(!average){
       const y=top+(tick+.5)/T*(bottom-top);
@@ -191,7 +192,7 @@
       path(c,left,y,right,y,'#fffcd88c');
     }
     if(focusChannel!==null)path(c,X(focusChannel),top,X(focusChannel),bottom,'#ffffffa8');
-    $('frame').textContent=average?'80 帧平均':String(tick+1).padStart(2,'0')+' / 80 帧';
+    $('frame').textContent=average?t('80 帧平均','80-frame mean'):String(tick+1).padStart(2,'0')+t(' / 80 帧',' / 80');
     water.setAttribute('aria-valuenow',String(tick+1));
   }
   function percent(v){
@@ -261,6 +262,7 @@
     const device=devices[id];
     const pin=button(label,'pin',()=>{switchGroup(device.group);toggle(id)});
     pin.prepend(document.createElement('i'));
+    if(id===6)pin.dataset.en='Sat.';
     pin.title=pin.ariaLabel='开关'+device.name;
     for(const [key,val] of Object.entries({x,y,mx,my}))pin.style.setProperty('--'+key,val+'%');
     pin.dataset.id=id;$('pins').append(pin);
@@ -496,6 +498,9 @@
   }
   $('help').onclick=()=>manual(false);$('stats').onclick=()=>manual(true);
   for(const btn of document.querySelectorAll('.dismiss'))btn.onclick=()=>btn.closest('dialog').close();
+  ValleyText.register();
+  // Repaint the canvas labels without selecting a new frame or resetting the trial.
+  window.addEventListener('astro-language',draw);
   switchGroup(0);introduce();experiment();playback();
   if(location.hash==='#fast')mode('fast');
   const resize=new ResizeObserver(()=>{

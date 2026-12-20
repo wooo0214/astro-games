@@ -348,15 +348,21 @@ function review(){
   $('#export').onclick=savePhoto;
 }
 function savePhoto(){
+  const {t}=AstroLang;
   const f=fields[s.field],out=document.createElement('canvas');out.width=1024;out.height=1240;
   const c=out.getContext('2d');c.fillStyle='#0a132a';c.fillRect(0,0,out.width,out.height);
   c.drawImage($('#photo'),0,0,1024,1024);
-  c.fillStyle='#72ebff';c.font='bold 30px sans-serif';c.fillText(`${f.project} · ${f.name}    /    ${s.clear?'公开配色图裁切':'模拟叠加 '+s.exposures+' × 30 s · 增益 '+s.gain.toFixed(2)}`,30,1070);
+  c.fillStyle='#72ebff';c.font='bold 30px sans-serif';
+  const target=t(f.name,s.field?'Fornax A':'Galaxy group lens');
+  const view=s.clear?t('公开配色图裁切','Published color image (crop)'):
+    t('模拟叠加 ','Simulated stack ')+s.exposures+' × 30 s · '+t('增益 ','gain ')+s.gain.toFixed(2);
+  c.fillText(f.project+' · '+target+'    /    '+view,30,1070,964);
   c.fillStyle='#d5e0fb';c.font='19px sans-serif';
-  c.fillText(`原图方向 · 裁切后缩放 · ${s.mark?(s.success?'绿色为教学标记':'黄色为玩家待核标记'):'未标记'} · 非测光数据`,30,1107);
+  const mark=s.mark?(s.success?t('绿色为教学标记','Green guide marks'):t('黄色为玩家待核标记','Yellow tentative mark')):t('未标记','No marks');
+  c.fillText(t('原图方向 · 裁切后缩放 · ','Original orientation · Cropped and resized · ')+mark+t(' · 非测光数据',' · Unsuitable for photometry'),30,1107,964);
   const credits=s.field?['NASA, STScI, Caltech/IPAC · Fornax A, 2026','A. Pagan, J. DePasquale, R. Hurt, D. Fadda, M. Rizzo','https://science.nasa.gov/asset/roman/fornax-a/']:['ESA/Euclid/Euclid Consortium/NASA · N. Lines and T. Li · DR1-Foundation','Adapted · CC BY-SA 3.0 IGO · https://creativecommons.org/licenses/by-sa/3.0/igo/','https://euclid.caltech.edu/download/AvmImage/90/binary/huge'];
   credits.forEach((v,i)=>c.fillText(v,30,1147+i*32));
-  const a=document.createElement('a');a.href=out.toDataURL();a.download=`巡星计划-${f.project}-${s.clear?'对照':'模拟'}-${Date.now()}.png`;a.click();
+  const a=document.createElement('a');a.href=out.toDataURL();a.download=[t('巡星计划','Orbital-Quest'),f.project,s.clear?t('对照','reference'):t('模拟','simulation'),Date.now()].join('-')+'.png';a.click();
 }
 function openSpectrum(){
   s.z=.846;s.checked=false;s.band=0;
@@ -410,7 +416,7 @@ function drawChart(){
   for(let v=Math.ceil(a/step)*step;v<b-2;v+=step){
     draw(x(v),y(-1),x(v),y(2),'#243653');c.fillText(v,x(v),h-24);
   }
-  c.fillText('观测真空波长 / Å',w/2,h-4);
+  c.fillText(AstroLang.t('观测真空波长 / Å','Observed vacuum wavelength / Å'),w/2,h-4,w-8);
   c.save();c.beginPath();c.rect(x(a),y(2),w-56,y(-1)-y(2));c.clip();
   const valid=i=>Number.isFinite(spec.flux[i])&&Number.isFinite(spec.noise[i]);
   for(let i=1;i<spec.wave.length;i++){
@@ -453,4 +459,6 @@ $('#restart').onclick=()=>{
   show('<h2>重新开始任务？</h2><p>本次飞行进度会清空，已保存的图片不受影响。</p><div class="actions"><button class="secondary" id="close">继续当前任务</button><button id="confirm" class="main">重新开始</button></div>');
   $('#confirm').onclick=()=>{modal.close();begin()};
 };
+// Repaint the axis in place, preserving the selected doublet and the player's z.
+window.addEventListener('astro-language',()=>{if(modal.open && $('#spectrum'))drawChart()});
 soundIcon();redraw();begin();
